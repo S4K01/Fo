@@ -1,0 +1,3963 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>For Mariam — مَرْيَم</title>
+  <meta name="description" content="An interactive luxury keepsake of peace, calm Quranic verses, and quiet remembrance dedicated to Mariam — مَرْيَم." />
+
+  <!-- Google Fonts: Amiri, Scheherazade New, Cormorant Garamond, Cinzel, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=Scheherazade+New:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN for responsive grid & spacing utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            display: ['"Cinzel"', 'Georgia', 'serif'],
+            arabic: ['"Amiri"', '"Scheherazade New"', 'serif'],
+            arabicAlt: ['"Scheherazade New"', '"Amiri"', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       1. LIVE CHROMATIC DESIGN TOKENS (CONTINUOUSLY UPDATED BY CHROMATIC ENGINE)
+       Phase A: Deep Emerald & Obsidian Black
+       Phase B: Deep Amethyst & Obsidian Black
+       ========================================================================= */
+    :root {
+      --bg-obsidian: #040807;
+      --bg-velvet: #080f0d;
+      --bg-card: rgba(9, 15, 13, 0.76);
+      --bg-card-strong: rgba(11, 18, 16, 0.90);
+      --bg-panel: rgba(6, 11, 10, 0.84);
+
+      --accent-deep: #10765c;
+      --accent-mid: #26b28c;
+      --accent-bright: #76ebc6;
+
+      --accent-deep-rgb: 16, 118, 92;
+      --accent-mid-rgb: 38, 178, 140;
+      --accent-bright-rgb: 118, 235, 198;
+
+      --accent-glow-soft: rgba(38, 178, 140, 0.16);
+      --accent-glow-med: rgba(38, 178, 140, 0.34);
+      --accent-glow-strong: rgba(118, 235, 198, 0.55);
+
+      --border-hairline: rgba(38, 178, 140, 0.24);
+      --border-hover: rgba(118, 235, 198, 0.48);
+      --border-subtle: rgba(242, 245, 248, 0.085);
+
+      --text-primary: #f2f5f8;
+      --text-secondary: #aeb8c2;
+      --text-muted: #6e7985;
+
+      --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 9999px;
+    }
+
+    /* =========================================================================
+       2. GLOBAL RESET & BASE EDITORIAL FOUNDATION
+       ========================================================================= */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(ellipse 85% 55% at 50% 0%, rgba(var(--accent-deep-rgb), 0.18), transparent 72%),
+        radial-gradient(circle at 86% 42%, rgba(var(--accent-mid-rgb), 0.08), transparent 48%),
+        radial-gradient(circle at 14% 78%, rgba(var(--accent-deep-rgb), 0.11), transparent 52%);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    body.is-locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    ::selection {
+      background-color: rgba(var(--accent-mid-rgb), 0.48);
+      color: var(--text-primary);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-obsidian);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(
+        180deg,
+        rgba(var(--accent-deep-rgb), 0.7),
+        rgba(var(--accent-mid-rgb), 0.85)
+      );
+      border-radius: 999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-bright);
+    }
+
+    /* =========================================================================
+       3. ATMOSPHERIC BACKGROUND LAYERS & PROGRESS HAIRLINE
+       ========================================================================= */
+    #atmosphere-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .obsidian-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at 50% 50%,
+        transparent 52%,
+        rgba(3, 3, 5, 0.55) 100%
+      );
+    }
+
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.028;
+      background-image: radial-gradient(rgba(245, 239, 241, 0.75) 0.5px, transparent 0.5px);
+      background-size: 3px 3px;
+    }
+
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 80;
+      background: linear-gradient(
+        90deg,
+        var(--accent-deep),
+        var(--accent-mid),
+        var(--accent-bright)
+      );
+      box-shadow: 0 0 12px var(--accent-glow-strong);
+      transition: width 0.08s linear;
+    }
+
+    /* =========================================================================
+       4. FLOATING TOP CONTROLS (CHROMATIC PHASE INDICATOR + PIANO AUDIO BAR)
+       ========================================================================= */
+    .chromatic-pill {
+      position: fixed;
+      top: 1.15rem;
+      left: 1.15rem;
+      z-index: 65;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.52rem 0.9rem;
+      border-radius: var(--radius-pill);
+      background: rgba(8, 7, 10, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.67rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      user-select: none;
+      pointer-events: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .chromatic-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      box-shadow: 0 0 10px var(--accent-mid), 0 0 18px var(--accent-glow-strong);
+      animation: breatheDot 3.2s ease-in-out infinite;
+    }
+
+    @keyframes breatheDot {
+      0%, 100% {
+        transform: scale(0.92);
+        opacity: 0.8;
+      }
+      50% {
+        transform: scale(1.18);
+        opacity: 1;
+      }
+    }
+
+    .floating-audio-bar {
+      position: fixed;
+      top: 1.15rem;
+      right: 1.15rem;
+      z-index: 65;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: rgba(8, 7, 10, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-hairline);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      transition: border-color 0.35s var(--ease-luxury), box-shadow 0.35s var(--ease-luxury);
+    }
+
+    .floating-audio-bar:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), 0 0 22px var(--accent-glow-soft);
+    }
+
+    .audio-play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      border: none;
+      padding: 0.22rem 0.35rem;
+      color: var(--text-primary);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .audio-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 12px;
+      width: 14px;
+    }
+
+    .audio-eq-bar {
+      width: 2px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--text-muted);
+      transition: background-color 0.25s ease;
+    }
+
+    .floating-audio-bar.is-playing .audio-eq-bar {
+      background: var(--accent-bright);
+      animation: eqDance 1.3s ease-in-out infinite;
+    }
+
+    .floating-audio-bar.is-playing .audio-eq-bar:nth-child(2) {
+      animation-delay: 0.22s;
+    }
+
+    .floating-audio-bar.is-playing .audio-eq-bar:nth-child(3) {
+      animation-delay: 0.44s;
+    }
+
+    .floating-audio-bar.is-playing .audio-eq-bar:nth-child(4) {
+      animation-delay: 0.14s;
+    }
+
+    @keyframes eqDance {
+      0%, 100% {
+        height: 3px;
+      }
+      50% {
+        height: 12px;
+      }
+    }
+
+    .audio-divider {
+      width: 1px;
+      height: 16px;
+      background: rgba(245, 239, 241, 0.14);
+    }
+
+    .volume-control-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .volume-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 58px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(245, 239, 241, 0.18);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .volume-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      border: 1.5px solid var(--text-primary);
+      box-shadow: 0 0 8px var(--accent-mid);
+      transition: transform 0.2s ease;
+    }
+
+    .volume-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    .volume-slider::-moz-range-thumb {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      border: 1.5px solid var(--text-primary);
+      box-shadow: 0 0 8px var(--accent-mid);
+    }
+
+    @media (max-width: 640px) {
+      .chromatic-pill {
+        top: 0.75rem;
+        left: 0.75rem;
+        padding: 0.42rem 0.7rem;
+        font-size: 0.6rem;
+      }
+
+      .floating-audio-bar {
+        top: 0.75rem;
+        right: 0.75rem;
+        padding: 0.38rem 0.65rem;
+        gap: 0.45rem;
+      }
+
+      .volume-slider {
+        width: 44px;
+      }
+    }
+
+    /* =========================================================================
+       5. OPENING ORNATE SEAL CURTAIN ("مَرْيَم / MARIAM")
+       ========================================================================= */
+    #seal-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+      background: radial-gradient(
+        circle at 50% 48%,
+        rgba(var(--accent-deep-rgb), 0.2) 0%,
+        rgba(10, 8, 12, 0.96) 46%,
+        #040406 84%
+      );
+      transition: opacity 1.3s var(--ease-luxury), transform 1.4s var(--ease-luxury), visibility 1.3s;
+    }
+
+    #seal-curtain.is-dissolved {
+      opacity: 0;
+      transform: scale(1.05);
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    #burst-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 105;
+      pointer-events: none;
+    }
+
+    .seal-medallion-btn {
+      position: relative;
+      width: clamp(220px, 50vw, 310px);
+      height: clamp(220px, 50vw, 310px);
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      outline: none;
+      transition: transform 0.6s var(--ease-luxury);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .seal-medallion-btn:hover {
+      transform: scale(1.038);
+    }
+
+    .seal-medallion-btn:active {
+      transform: scale(0.975);
+    }
+
+    .seal-medallion-btn:focus-visible {
+      box-shadow: 0 0 0 2px var(--accent-bright), 0 0 38px var(--accent-glow-strong);
+    }
+
+    .seal-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 0 28px var(--accent-glow-med));
+      transition: filter 0.6s var(--ease-luxury);
+    }
+
+    .seal-medallion-btn:hover .seal-svg {
+      filter: drop-shadow(0 0 46px var(--accent-glow-strong));
+    }
+
+    .seal-spin-cw {
+      transform-origin: 160px 160px;
+      animation: spinCW 64s linear infinite;
+    }
+
+    .seal-spin-ccw {
+      transform-origin: 160px 160px;
+      animation: spinCCW 46s linear infinite;
+    }
+
+    .seal-pulse {
+      transform-origin: 160px 160px;
+      animation: sealBreath 4.8s ease-in-out infinite;
+    }
+
+    @keyframes spinCW {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes spinCCW {
+      from {
+        transform: rotate(360deg);
+      }
+      to {
+        transform: rotate(0deg);
+      }
+    }
+
+    @keyframes sealBreath {
+      0%, 100% {
+        opacity: 0.42;
+        transform: scale(0.985);
+      }
+      50% {
+        opacity: 0.88;
+        transform: scale(1.02);
+      }
+    }
+
+    .dyn-stroke-deep {
+      stroke: var(--accent-deep);
+    }
+
+    .dyn-stroke-mid {
+      stroke: var(--accent-mid);
+    }
+
+    .dyn-stroke-bright {
+      stroke: var(--accent-bright);
+    }
+
+    .dyn-fill-deep {
+      fill: var(--accent-deep);
+    }
+
+    .dyn-fill-mid {
+      fill: var(--accent-mid);
+    }
+
+    .dyn-fill-bright {
+      fill: var(--accent-bright);
+    }
+
+    .dyn-text-bright {
+      color: var(--accent-bright);
+    }
+
+    .dyn-text-mid {
+      color: var(--accent-mid);
+    }
+
+    /* =========================================================================
+       6. EDITORIAL CARDS, DIVIDERS, ORNAMENTS & TYPOGRAPHY HELPERS
+       ========================================================================= */
+    .editorial-card {
+      position: relative;
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow:
+        0 26px 76px rgba(0, 0, 0, 0.68),
+        inset 0 1px 0 rgba(245, 239, 241, 0.055),
+        0 0 42px rgba(var(--accent-deep-rgb), 0.12);
+      transition: border-color 0.45s var(--ease-luxury), box-shadow 0.45s var(--ease-luxury);
+    }
+
+    .editorial-card:hover {
+      border-color: rgba(var(--accent-bright-rgb), 0.36);
+    }
+
+    .editorial-card::before {
+      content: '';
+      position: absolute;
+      inset: 11px;
+      border-radius: calc(var(--radius-lg) - 9px);
+      border: 1px solid rgba(245, 239, 241, 0.038);
+      pointer-events: none;
+    }
+
+    .corner-mark {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    .corner-tl {
+      top: 15px;
+      left: 15px;
+      border-top: 1px solid var(--accent-bright);
+      border-left: 1px solid var(--accent-bright);
+    }
+
+    .corner-tr {
+      top: 15px;
+      right: 15px;
+      border-top: 1px solid var(--accent-bright);
+      border-right: 1px solid var(--accent-bright);
+    }
+
+    .corner-bl {
+      bottom: 15px;
+      left: 15px;
+      border-bottom: 1px solid var(--accent-bright);
+      border-left: 1px solid var(--accent-bright);
+    }
+
+    .corner-br {
+      bottom: 15px;
+      right: 15px;
+      border-bottom: 1px solid var(--accent-bright);
+      border-right: 1px solid var(--accent-bright);
+    }
+
+    .section-eyebrow {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .section-eyebrow::before,
+    .section-eyebrow::after {
+      content: '';
+      width: 26px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent-mid));
+    }
+
+    .section-eyebrow::after {
+      background: linear-gradient(90deg, var(--accent-mid), transparent);
+    }
+
+    .luminous-divider {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(var(--accent-deep-rgb), 0.3) 20%,
+        rgba(var(--accent-bright-rgb), 0.72) 50%,
+        rgba(var(--accent-deep-rgb), 0.3) 80%,
+        transparent 100%
+      );
+    }
+
+    /* =========================================================================
+       7. ARABIC CALLIGRAPHY & QURANIC SANCTUARY OF CALM STYLING
+       ========================================================================= */
+    .arabic-hero-name {
+      font-family: 'Amiri', 'Scheherazade New', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 1.25;
+      text-shadow:
+        0 0 48px rgba(var(--accent-mid-rgb), 0.42),
+        0 10px 32px rgba(0, 0, 0, 0.85);
+    }
+
+    .quran-verse-line {
+      display: block;
+      width: 100%;
+      font-family: 'Amiri', 'Scheherazade New', serif;
+      font-weight: 700;
+      font-size: clamp(1.28rem, 3.6vw, 2rem);
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 2.1;
+      letter-spacing: 0;
+      word-spacing: normal;
+      font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+      color: var(--text-primary);
+      text-shadow: 0 2px 24px rgba(var(--accent-deep-rgb), 0.32);
+      transition: color 0.4s var(--ease-luxury), text-shadow 0.4s var(--ease-luxury);
+    }
+
+    .ayah-marker {
+      font-weight: 400;
+      color: var(--accent-bright);
+      margin-right: 0.28em;
+      font-size: 0.9em;
+    }
+
+    .verse-row-card {
+      position: relative;
+      display: block;
+      width: 100%;
+      text-align: right;
+      background: rgba(7, 11, 13, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.35rem;
+      cursor: pointer;
+      transition: border-color 0.4s var(--ease-luxury), background-color 0.4s var(--ease-luxury), box-shadow 0.4s var(--ease-luxury), transform 0.35s var(--ease-luxury);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .verse-row-card:hover {
+      border-color: rgba(var(--accent-mid-rgb), 0.48);
+      transform: translateY(-1px);
+    }
+
+    .verse-row-card.is-active {
+      background: linear-gradient(
+        180deg,
+        rgba(var(--accent-deep-rgb), 0.26),
+        rgba(7, 11, 13, 0.92)
+      );
+      border-color: var(--accent-bright);
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.55),
+        0 0 26px rgba(var(--accent-mid-rgb), 0.24);
+    }
+
+    .verse-row-card.is-active .quran-verse-line {
+      color: #ffffff;
+      text-shadow: 0 0 26px rgba(var(--accent-bright-rgb), 0.38);
+    }
+
+    .verse-row-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      margin-top: 0.45rem;
+      padding-top: 0.55rem;
+      border-top: 1px solid rgba(242, 245, 248, 0.06);
+      direction: ltr;
+      text-align: left;
+    }
+
+    /* =========================================================================
+       8. LUXURY BUTTONS & INTERACTIVE CONTROLS
+       ========================================================================= */
+    .luxury-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.68rem 1.25rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background: rgba(14, 11, 15, 0.8);
+      color: var(--text-primary);
+      font-size: 0.74rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.35s var(--ease-luxury);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .luxury-btn:hover {
+      border-color: var(--accent-bright);
+      background: rgba(var(--accent-deep-rgb), 0.28);
+      box-shadow: 0 0 22px var(--accent-glow-soft);
+      transform: translateY(-1px);
+    }
+
+    .luxury-btn:active {
+      transform: translateY(0);
+    }
+
+    .luxury-btn.primary {
+      background: linear-gradient(
+        135deg,
+        rgba(var(--accent-deep-rgb), 0.88),
+        rgba(var(--accent-mid-rgb), 0.9)
+      );
+      border-color: rgba(var(--accent-bright-rgb), 0.72);
+      box-shadow: 0 8px 26px rgba(var(--accent-deep-rgb), 0.38);
+    }
+
+    .luxury-btn.primary:hover {
+      box-shadow: 0 10px 32px rgba(var(--accent-mid-rgb), 0.48);
+    }
+
+    .luxury-btn.is-selected {
+      border-color: var(--accent-bright);
+      background: rgba(var(--accent-mid-rgb), 0.24);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(var(--accent-mid-rgb), 0.22);
+    }
+
+    input[type='range'].studio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(245, 239, 241, 0.15);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type='range'].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      border: 2px solid var(--text-primary);
+      box-shadow: 0 0 12px var(--accent-mid);
+      transition: transform 0.2s ease;
+    }
+
+    input[type='range'].studio-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+    }
+
+    input[type='range'].studio-slider::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      border: 2px solid var(--text-primary);
+      box-shadow: 0 0 12px var(--accent-mid);
+    }
+
+    /* =========================================================================
+       9. CANVAS STAGE (LOCKED CONSTELLATION SKY)
+       ========================================================================= */
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 50%, #0b1114 0%, #06070b 72%, #040407 100%);
+      border: 1px solid var(--border-hairline);
+      box-shadow: inset 0 0 54px rgba(0, 0, 0, 0.88);
+    }
+
+    .canvas-stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .locked-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.32rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background: rgba(6, 7, 11, 0.76);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================================
+       10. SIDE CHAPTER NAVIGATION RAIL (DESKTOP)
+       ========================================================================= */
+    .chapter-rail {
+      position: fixed;
+      right: 1.4rem;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      align-items: flex-end;
+    }
+
+    .chapter-dot-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: transparent;
+      border: none;
+      padding: 0.25rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: color 0.3s ease;
+    }
+
+    .chapter-dot-label {
+      font-size: 0.64rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateX(6px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .chapter-dot-btn:hover .chapter-dot-label,
+    .chapter-dot-btn.active .chapter-dot-label {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .chapter-dot-btn.active {
+      color: var(--text-primary);
+    }
+
+    .chapter-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 239, 241, 0.34);
+      background: transparent;
+      transition: all 0.35s var(--ease-luxury);
+    }
+
+    .chapter-dot-btn.active .chapter-dot {
+      background: var(--accent-bright);
+      border-color: var(--accent-bright);
+      box-shadow: 0 0 12px var(--accent-mid);
+      transform: scale(1.38);
+    }
+
+    @media (max-width: 1080px) {
+      .chapter-rail {
+        display: none;
+      }
+    }
+
+    /* =========================================================================
+       11. FINAL SEAL & NOCTURNAL CELESTIAL CAT SANCTUARY
+       ========================================================================= */
+    .final-seal-wrapper {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.85s var(--ease-luxury), transform 0.85s var(--ease-luxury);
+    }
+
+    .final-seal-wrapper.is-hidden {
+      display: none;
+    }
+
+    .final-sanctuary {
+      display: none;
+      opacity: 0;
+      transform: translateY(24px) scale(0.985);
+      transition: opacity 1.15s var(--ease-luxury), transform 1.15s var(--ease-luxury);
+    }
+
+    .final-sanctuary.is-revealed {
+      display: block;
+    }
+
+    .final-sanctuary.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .cat-sanctuary-stage {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      background: radial-gradient(
+        ellipse 90% 80% at 50% 25%,
+        rgba(var(--accent-deep-rgb), 0.24) 0%,
+        rgba(8, 9, 14, 0.94) 55%,
+        #040407 100%
+      );
+      border: 1px solid var(--border-hairline);
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.82),
+        0 0 60px rgba(var(--accent-deep-rgb), 0.16),
+        inset 0 1px 0 rgba(245, 239, 241, 0.08);
+    }
+
+    #cat-sanctuary-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .cat-svg-container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .nocturnal-cat-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+      cursor: pointer;
+      filter: drop-shadow(0 18px 32px rgba(0, 0, 0, 0.72))
+              drop-shadow(0 0 28px rgba(var(--accent-mid-rgb), 0.26));
+      animation: catFloat 8.2s ease-in-out infinite;
+      transform-origin: 50% 60%;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .cat-tail-group {
+      transform-origin: 368px 282px;
+      animation: catTailSway 6.2s ease-in-out infinite;
+    }
+
+    .cat-chest-breathe {
+      transform-origin: 455px 225px;
+      animation: catBreathe 5.4s ease-in-out infinite;
+    }
+
+    .cat-eyes-blink {
+      transform-origin: 452px 106px;
+      animation: catEyeBlink 6.8s ease-in-out infinite;
+    }
+
+    .cat-ear-twitch {
+      transform-origin: 402px 104px;
+      animation: catEarTwitch 7.5s ease-in-out infinite;
+    }
+
+    @keyframes catFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-9px);
+      }
+    }
+
+    @keyframes catTailSway {
+      0%, 100% {
+        transform: rotate(-3.2deg);
+      }
+      50% {
+        transform: rotate(4.2deg);
+      }
+    }
+
+    @keyframes catBreathe {
+      0%, 100% {
+        transform: scale(1, 1);
+      }
+      50% {
+        transform: scale(1.018, 1.012);
+      }
+    }
+
+    @keyframes catEyeBlink {
+      0%, 92%, 100% {
+        transform: scaleY(1);
+      }
+      95% {
+        transform: scaleY(0.15);
+      }
+    }
+
+    @keyframes catEarTwitch {
+      0%, 88%, 100% {
+        transform: rotate(0deg);
+      }
+      91% {
+        transform: rotate(-4deg);
+      }
+      94% {
+        transform: rotate(1.5deg);
+      }
+    }
+
+    /* =========================================================================
+       12. SCROLL REVEAL & TOAST NOTIFICATIONS
+       ========================================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.95s var(--ease-luxury), transform 0.95s var(--ease-luxury);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #toast-container {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      pointer-events: none;
+      width: min(92vw, 430px);
+    }
+
+    .toast-item {
+      background: rgba(11, 9, 13, 0.94);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-hover);
+      color: var(--text-primary);
+      padding: 0.8rem 1.3rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72), 0 0 24px var(--accent-glow-soft);
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.35s var(--ease-luxury), transform 0.35s var(--ease-luxury);
+    }
+
+    .toast-item.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================================
+       13. MOBILE GPU & COMPOSITOR PERFORMANCE OPTIMIZATIONS
+       ========================================================================= */
+    .editorial-card,
+    .cat-sanctuary-stage {
+      contain: layout style paint;
+    }
+
+    @media (max-width: 768px), (pointer: coarse) {
+      .editorial-card,
+      .chromatic-pill,
+      .floating-audio-bar,
+      .toast-item {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+
+      .editorial-card {
+        background: linear-gradient(
+          180deg,
+          rgba(11, 17, 17, 0.94) 0%,
+          rgba(6, 9, 11, 0.96) 100%
+        );
+        box-shadow:
+          0 16px 40px rgba(0, 0, 0, 0.72),
+          inset 0 1px 0 rgba(242, 245, 248, 0.06);
+      }
+
+      .chromatic-pill,
+      .floating-audio-bar {
+        background: rgba(7, 10, 12, 0.92);
+      }
+
+      .toast-item {
+        background: rgba(8, 12, 14, 0.96);
+      }
+
+      .seal-svg {
+        filter: drop-shadow(0 0 14px var(--accent-glow-med));
+      }
+
+      .nocturnal-cat-svg {
+        filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.65));
+      }
+
+      .nocturnal-cat-svg [filter] {
+        filter: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="is-locked">
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Background Full-Screen Atmosphere Canvas -->
+  <canvas id="atmosphere-canvas" aria-hidden="true"></canvas>
+  <div class="obsidian-vignette" aria-hidden="true"></div>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Particle Burst Canvas for Opening & Final Seals -->
+  <canvas id="burst-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Live Chromatic Phase Indicator (Top-Left) -->
+  <div class="chromatic-pill" aria-label="Live ambient color harmony">
+    <span class="chromatic-dot" aria-hidden="true"></span>
+    <span id="chromatic-phase-label">Emerald ↔ Amethyst</span>
+  </div>
+
+  <!-- Floating Grand Piano Audio Bar (Top-Right) -->
+  <div id="audio-bar" class="floating-audio-bar" role="region" aria-label="Piano music controls">
+    <button
+      id="audio-toggle-btn"
+      class="audio-play-btn"
+      type="button"
+      aria-pressed="false"
+      aria-label="Toggle piano nocturne"
+    >
+      <span class="audio-eq" aria-hidden="true">
+        <span class="audio-eq-bar"></span>
+        <span class="audio-eq-bar"></span>
+        <span class="audio-eq-bar"></span>
+        <span class="audio-eq-bar"></span>
+      </span>
+      <span id="audio-status-label">Piano Off</span>
+    </button>
+
+    <span class="audio-divider" aria-hidden="true"></span>
+
+    <div class="volume-control-wrap" title="Piano volume (soft & gentle)">
+      <svg
+        width="13"
+        height="13"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        class="text-[#b9adb1]"
+        aria-hidden="true"
+      >
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      </svg>
+      <input
+        id="piano-volume-slider"
+        class="volume-slider"
+        type="range"
+        min="0"
+        max="0.32"
+        step="0.01"
+        value="0.15"
+        aria-label="Piano volume"
+      />
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SECTION 1: OPENING ORNATE SEAL CURTAIN ("مَرْيَم / MARIAM")
+       ========================================================================= -->
+  <div id="seal-curtain" role="dialog" aria-modal="true" aria-label="Opening Seal for Mariam">
+    <p class="section-eyebrow mb-7 opacity-90">A Peaceful Keepsake</p>
+
+    <button
+      id="open-seal-btn"
+      class="seal-medallion-btn"
+      type="button"
+      aria-label="Touch the seal to enter"
+    >
+      <svg class="seal-svg" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="openSealAura" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="var(--accent-mid)" stop-opacity="0.42" />
+            <stop offset="62%" stop-color="var(--accent-deep)" stop-opacity="0.14" />
+            <stop offset="100%" stop-color="#040807" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <!-- Ambient Breathing Halo -->
+        <circle cx="160" cy="160" r="142" fill="url(#openSealAura)" class="seal-pulse" />
+
+        <!-- Outer Rotating Architectural Filigree Ring -->
+        <g class="seal-spin-cw">
+          <circle
+            cx="160"
+            cy="160"
+            r="146"
+            class="dyn-stroke-mid"
+            stroke-width="0.9"
+            stroke-dasharray="3 7"
+            opacity="0.55"
+          />
+          <circle
+            cx="160"
+            cy="160"
+            r="134"
+            class="dyn-stroke-bright"
+            stroke-width="1.1"
+            opacity="0.65"
+          />
+          <circle
+            cx="160"
+            cy="160"
+            r="127"
+            stroke="rgba(242, 245, 248, 0.14)"
+            stroke-width="0.7"
+          />
+
+          <!-- Cardinal & Diagonal Compass Ticks -->
+          <line x1="160" y1="6" x2="160" y2="24" class="dyn-stroke-bright" stroke-width="1.3" />
+          <line x1="160" y1="296" x2="160" y2="314" class="dyn-stroke-bright" stroke-width="1.3" />
+          <line x1="6" y1="160" x2="24" y2="160" class="dyn-stroke-bright" stroke-width="1.3" />
+          <line x1="296" y1="160" x2="314" y2="160" class="dyn-stroke-bright" stroke-width="1.3" />
+          <line x1="51" y1="51" x2="63" y2="63" class="dyn-stroke-mid" stroke-width="1" />
+          <line x1="269" y1="51" x2="257" y2="63" class="dyn-stroke-mid" stroke-width="1" />
+          <line x1="51" y1="269" x2="63" y2="257" class="dyn-stroke-mid" stroke-width="1" />
+          <line x1="269" y1="269" x2="257" y2="257" class="dyn-stroke-mid" stroke-width="1" />
+
+          <!-- Rub el Hizb Sacred Octagram -->
+          <rect
+            x="72"
+            y="72"
+            width="176"
+            height="176"
+            class="dyn-stroke-bright"
+            stroke-width="1"
+            opacity="0.52"
+          />
+          <rect
+            x="72"
+            y="72"
+            width="176"
+            height="176"
+            transform="rotate(45 160 160)"
+            class="dyn-stroke-mid"
+            stroke-width="1.05"
+            opacity="0.65"
+          />
+        </g>
+
+        <!-- Counter-Rotating Dodecagram Star Ring -->
+        <g class="seal-spin-ccw">
+          <circle
+            cx="160"
+            cy="160"
+            r="98"
+            stroke="rgba(242, 245, 248, 0.14)"
+            stroke-width="0.9"
+          />
+          <polygon
+            points="160,64 243,112 243,208 160,256 77,208 77,112"
+            class="dyn-stroke-bright"
+            stroke-width="0.9"
+            fill="rgba(8, 12, 14, 0.52)"
+            opacity="0.55"
+          />
+          <polygon
+            points="160,64 243,112 243,208 160,256 77,208 77,112"
+            transform="rotate(30 160 160)"
+            class="dyn-stroke-mid"
+            stroke-width="0.9"
+            fill="none"
+            opacity="0.48"
+          />
+        </g>
+
+        <!-- Central Obsidian Medallion -->
+        <circle
+          cx="160"
+          cy="160"
+          r="72"
+          fill="#060a0a"
+          class="dyn-stroke-bright"
+          stroke-width="1.4"
+        />
+        <circle
+          cx="160"
+          cy="160"
+          r="64"
+          fill="none"
+          stroke="rgba(242, 245, 248, 0.12)"
+          stroke-width="0.75"
+        />
+
+        <!-- Inscribed Name: مَرْيَم / MARIAM -->
+        <text
+          x="160"
+          y="156"
+          text-anchor="middle"
+          dominant-baseline="middle"
+          fill="#f2f5f8"
+          font-family="Amiri, serif"
+          font-size="42"
+          font-weight="700"
+        >مَرْيَم</text>
+        <text
+          x="160"
+          y="196"
+          text-anchor="middle"
+          class="dyn-fill-bright"
+          font-family="Cinzel, Georgia, serif"
+          font-size="11"
+          letter-spacing="5"
+          font-weight="500"
+        >MARIAM</text>
+      </svg>
+    </button>
+
+    <div class="mt-8 text-center max-w-sm">
+      <p class="font-serif italic text-2xl text-[#f2f5f8]/90 tracking-wide">
+        Touch the seal to enter
+      </p>
+      <p class="mt-2 text-xs text-[#aeb8c2]/75 tracking-[0.2em] uppercase">
+        With a quiet piano nocturne
+      </p>
+
+      <div class="mt-6 flex items-center justify-center">
+        <label class="inline-flex items-center gap-2.5 text-xs text-[#aeb8c2]/85 cursor-pointer select-none">
+          <input
+            id="curtain-piano-opt"
+            type="checkbox"
+            checked
+            class="w-3.5 h-3.5 rounded cursor-pointer"
+            style="accent-color: var(--accent-mid);"
+          />
+          <span class="tracking-[0.18em] uppercase text-[11px]">Begin gentle piano melody</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SIDE CHAPTER NAVIGATION RAIL (DESKTOP - 4 CHAPTERS)
+       ========================================================================= -->
+  <nav class="chapter-rail" aria-label="Chapters">
+    <button class="chapter-dot-btn active" data-target="hero" type="button">
+      <span class="chapter-dot-label">I · Mariam</span>
+      <span class="chapter-dot"></span>
+    </button>
+    <button class="chapter-dot-btn" data-target="verse" type="button">
+      <span class="chapter-dot-label">II · Verses of Calm</span>
+      <span class="chapter-dot"></span>
+    </button>
+    <button class="chapter-dot-btn" data-target="constellation" type="button">
+      <span class="chapter-dot-label">III · Constellation</span>
+      <span class="chapter-dot"></span>
+    </button>
+    <button class="chapter-dot-btn" data-target="final-seal-section" type="button">
+      <span class="chapter-dot-label">IV · Final Seal</span>
+      <span class="chapter-dot"></span>
+    </button>
+  </nav>
+
+  <!-- =========================================================================
+       MAIN EDITORIAL JOURNEY
+       ========================================================================= -->
+  <main class="relative z-10 w-full">
+
+    <!-- =======================================================================
+         CHAPTER I: HERO & QUIET REMEMBRANCE
+         ======================================================================= -->
+    <section
+      id="hero"
+      class="min-h-screen flex flex-col items-center justify-center px-5 sm:px-8 py-24 text-center relative"
+    >
+      <div class="max-w-3xl mx-auto flex flex-col items-center">
+        <span class="section-eyebrow mb-8">Chapter I · A Quiet Presence</span>
+
+        <div
+          class="arabic-hero-name text-7xl sm:text-8xl md:text-9xl font-bold text-[#f2f5f8] select-none"
+          lang="ar"
+          dir="rtl"
+        >
+          مَرْيَـم
+        </div>
+
+        <h1
+          class="mt-4 font-display font-normal text-4xl sm:text-5xl md:text-6xl tracking-[0.38em] uppercase text-[#f2f5f8] pl-[0.38em]"
+        >
+          MARIAM
+        </h1>
+
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs sm:text-sm tracking-[0.24em] uppercase dyn-text-bright">
+          <span>Serenity</span>
+          <span class="opacity-60">◆</span>
+          <span>Grace</span>
+          <span class="opacity-60">◆</span>
+          <span>Quiet Remembrance</span>
+        </div>
+
+        <div class="luminous-divider max-w-xs my-10"></div>
+
+        <p class="font-serif italic text-xl sm:text-2xl md:text-[1.7rem] leading-relaxed text-[#f2f5f8]/88 max-w-2xl font-light">
+          Certain souls carry a rare stillness that stays in memory long after words fade—a
+          peaceful presence remembered with sincere respect whenever the night sky grows quiet.
+        </p>
+
+        <p class="mt-5 text-xs sm:text-sm text-[#aeb8c2]/85 max-w-lg leading-relaxed tracking-wide">
+          Walk slowly through these chapters—six Quranic verses of calm and reassurance,
+          a sky that writes your name in starlight, and a quiet word waiting beneath the final seal.
+        </p>
+
+        <a
+          href="#verse"
+          class="mt-14 inline-flex flex-col items-center gap-3 text-[#aeb8c2]/75 hover:text-[#f2f5f8] transition-colors duration-300 group"
+          aria-label="Scroll to Verses of Tranquility"
+        >
+          <span class="text-[10px] uppercase tracking-[0.3em]">Begin the Journey</span>
+          <span
+            class="w-px h-12 transition-all duration-500 group-hover:h-16"
+            style="background: linear-gradient(180deg, var(--accent-bright), var(--accent-mid), transparent);"
+          ></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         CHAPTER II: QURANIC SANCTUARY OF CALM & RELAXATION (EACH VERSE ON ITS OWN LINE)
+         ======================================================================= -->
+    <section id="verse" class="py-24 sm:py-32 px-4 sm:px-8 relative">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12 reveal">
+          <span class="section-eyebrow">Chapter II · Verses of Tranquility</span>
+          <h2 class="mt-4 font-serif text-3xl sm:text-4xl md:text-5xl font-light text-[#f2f5f8] tracking-wide">
+            Stillness for a Restless Mind
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-[#aeb8c2]/85 max-w-xl mx-auto leading-relaxed">
+            Six timeless reminders from the Quran—each set on its own clear line to lift any
+            heaviness, ease worry, and bring calm back to your thoughts.
+          </p>
+        </div>
+
+        <article class="editorial-card p-6 sm:p-10 md:p-14 reveal">
+          <span class="corner-mark corner-tl" aria-hidden="true"></span>
+          <span class="corner-mark corner-tr" aria-hidden="true"></span>
+          <span class="corner-mark corner-bl" aria-hidden="true"></span>
+          <span class="corner-mark corner-br" aria-hidden="true"></span>
+
+          <div class="flex items-center justify-between text-xs uppercase tracking-[0.24em] text-[#aeb8c2]/80 mb-7">
+            <span class="font-arabic text-base tracking-normal" lang="ar" dir="rtl">آيَاتُ السَّكِينَةِ وَالطُّمَأْنِينَة</span>
+            <span class="dyn-text-bright font-display">Select Any Verse</span>
+          </div>
+
+          <!-- Six Calming Verses — Each Verse on Its Own Dedicated Intact Arabic Line -->
+          <div class="space-y-4" role="listbox" aria-label="Six calming Quranic verses">
+            <!-- Verse 1 -->
+            <button type="button" role="option" aria-selected="true" class="verse-row-card is-active" data-verse-idx="0">
+              <span class="quran-verse-line" lang="ar" dir="rtl">
+                أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ <span class="ayah-marker">﴿٢٨﴾</span>
+              </span>
+              <span class="verse-row-meta">
+                <span class="font-serif italic text-base sm:text-lg text-[#f2f5f8]/90">
+                  “Unquestionably, by the remembrance of Allah hearts are assured.”
+                </span>
+                <span class="text-[11px] uppercase tracking-[0.18em] dyn-text-bright font-display">
+                  Surah Ar-Ra'd · 13:28
+                </span>
+              </span>
+            </button>
+
+            <!-- Verse 2 -->
+            <button type="button" role="option" aria-selected="false" class="verse-row-card" data-verse-idx="1">
+              <span class="quran-verse-line" lang="ar" dir="rtl">
+                لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا <span class="ayah-marker">﴿٤٠﴾</span>
+              </span>
+              <span class="verse-row-meta">
+                <span class="font-serif italic text-base sm:text-lg text-[#f2f5f8]/90">
+                  “Do not grieve; indeed Allah is with us.”
+                </span>
+                <span class="text-[11px] uppercase tracking-[0.18em] dyn-text-bright font-display">
+                  Surah At-Tawbah · 9:40
+                </span>
+              </span>
+            </button>
+
+            <!-- Verse 3 -->
+            <button type="button" role="option" aria-selected="false" class="verse-row-card" data-verse-idx="2">
+              <span class="quran-verse-line" lang="ar" dir="rtl">
+                فَإِنَّ مَعَ الْعُسْرِ يُسْرًا <span class="ayah-marker">﴿٥﴾</span>
+              </span>
+              <span class="verse-row-meta">
+                <span class="font-serif italic text-base sm:text-lg text-[#f2f5f8]/90">
+                  “For indeed, with hardship [will be] ease.”
+                </span>
+                <span class="text-[11px] uppercase tracking-[0.18em] dyn-text-bright font-display">
+                  Surah Ash-Sharh · 94:5
+                </span>
+              </span>
+            </button>
+
+            <!-- Verse 4 -->
+            <button type="button" role="option" aria-selected="false" class="verse-row-card" data-verse-idx="3">
+              <span class="quran-verse-line" lang="ar" dir="rtl">
+                إِنَّ مَعَ الْعُسْرِ يُسْرًا <span class="ayah-marker">﴿٦﴾</span>
+              </span>
+              <span class="verse-row-meta">
+                <span class="font-serif italic text-base sm:text-lg text-[#f2f5f8]/90">
+                  “Indeed, with hardship [will be] ease.”
+                </span>
+                <span class="text-[11px] uppercase tracking-[0.18em] dyn-text-bright font-display">
+                  Surah Ash-Sharh · 94:6
+                </span>
+              </span>
+            </button>
+
+            <!-- Verse 5 -->
+            <button type="button" role="option" aria-selected="false" class="verse-row-card" data-verse-idx="4">
+              <span class="quran-verse-line" lang="ar" dir="rtl">
+                هُوَ الَّذِي أَنزَلَ السَّكِينَةَ فِي قُلُوبِ الْمُؤْمِنِينَ <span class="ayah-marker">﴿٤﴾</span>
+              </span>
+              <span class="verse-row-meta">
+                <span class="font-serif italic text-base sm:text-lg text-[#f2f5f8]/90">
+                  “It is He who sent down tranquility into the hearts of the believers.”
+                </span>
+                <span class="text-[11px] uppercase tracking-[0.18em] dyn-text-bright font-display">
+                  Surah Al-Fath · 48:4
+                </span>
+              </span>
+            </button>
+
+            <!-- Verse 6 -->
+            <button type="button" role="option" aria-selected="false" class="verse-row-card" data-verse-idx="5">
+              <span class="quran-verse-line" lang="ar" dir="rtl">
+                وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ <span class="ayah-marker">﴿٥﴾</span>
+              </span>
+              <span class="verse-row-meta">
+                <span class="font-serif italic text-base sm:text-lg text-[#f2f5f8]/90">
+                  “And your Lord is going to give you, and you will be satisfied.”
+                </span>
+                <span class="text-[11px] uppercase tracking-[0.18em] dyn-text-bright font-display">
+                  Surah Ad-Duha · 93:5
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <div class="luminous-divider my-8"></div>
+
+          <!-- Dynamic Reflection Note for the Selected Verse -->
+          <div
+            class="rounded-xl p-5 sm:p-6 transition-all duration-500"
+            style="background: var(--bg-panel); border: 1px solid var(--border-subtle);"
+            aria-live="polite"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 id="verse-reflection-title" class="font-serif text-2xl text-[#f2f5f8] font-normal">
+                Assurance in Remembrance — Surah Ar-Ra'd (13:28)
+              </h3>
+              <span id="verse-reflection-tag" class="text-[11px] uppercase tracking-[0.22em] dyn-text-bright">
+                Verse I of VI
+              </span>
+            </div>
+            <p id="verse-reflection-body" class="text-sm sm:text-[0.96rem] text-[#aeb8c2] leading-relaxed">
+              Whenever the mind feels crowded or weighed down, remember that genuine calm is never
+              far—it returns quietly the moment you rest your thoughts in the remembrance of Allah.
+            </p>
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <button id="copy-all-verses-btn" type="button" class="luxury-btn primary">
+              Copy All Verses
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         CHAPTER III: SELF-DRAWING, STRICTLY LOCKED CONSTELLATION SKY ("M A R I A M")
+         ======================================================================= -->
+    <section id="constellation" class="py-24 sm:py-32 px-4 sm:px-8 relative">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-12 reveal">
+          <span class="section-eyebrow">Chapter III · Written in Starlight</span>
+          <h2 class="mt-4 font-serif text-3xl sm:text-4xl md:text-5xl font-light text-[#f2f5f8] tracking-wide">
+            The Constellation of Mariam
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-[#aeb8c2]/85 max-w-xl mx-auto leading-relaxed">
+            An unalterable obsidian sky that traces your name by itself—star by star, line by
+            luminous line—preserved as a calm, enduring keepsake.
+          </p>
+        </div>
+
+        <div class="editorial-card p-5 sm:p-8 reveal">
+          <div class="canvas-stage h-[370px] sm:h-[450px] md:h-[500px]">
+            <canvas
+              id="constellation-canvas"
+              aria-label="Automated self-drawing MARIAM constellation sky"
+            ></canvas>
+
+            <!-- Top Status Row -->
+            <div class="absolute top-3.5 left-4 right-4 flex items-center justify-between gap-2 pointer-events-none">
+              <span class="locked-badge">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span>Peaceful Keepsake · Locked</span>
+              </span>
+              <span
+                id="constellation-progress-badge"
+                class="locked-badge"
+              >
+                Tracing Starlight…
+              </span>
+            </div>
+          </div>
+
+          <!-- Respectful Reflection on Quiet Remembrance -->
+          <div
+            class="mt-5 rounded-xl px-5 py-4 min-h-[68px] flex items-center justify-center text-center"
+            style="background: rgba(6, 5, 9, 0.78); border: 1px solid var(--border-hairline);"
+          >
+            <p id="constellation-caption" class="font-serif italic text-lg sm:text-xl text-[#f5eff1]/90">
+              “Mariam — traced gently in quiet starlight; some people are remembered simply through sincere prayers and peaceful wishes from afar.”
+            </p>
+          </div>
+
+          <!-- Replay & Save Controls -->
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+            <button id="constellation-replay-btn" type="button" class="luxury-btn primary">
+              Replay Drawing
+            </button>
+            <button id="constellation-export-btn" type="button" class="luxury-btn">
+              Save Sky as PNG
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         CHAPTER IV: THE FINAL SEAL — PEACE, FORGIVENESS & NOCTURNAL CAT SANCTUARY
+         ======================================================================= -->
+    <section id="final-seal-section" class="pt-20 pb-28 px-4 sm:px-8 relative">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12 reveal">
+          <span class="section-eyebrow">Chapter IV · The Final Seal</span>
+          <h2 class="mt-4 font-serif text-3xl sm:text-4xl md:text-5xl font-light text-[#f2f5f8] tracking-wide">
+            A Quiet Word Beneath the Stars
+          </h2>
+        </div>
+
+        <!-- STATE 1: SEALED GRAND MEDALLION (CRESCENT MOON & 8-POINTED STAR — ZERO HEARTS) -->
+        <div id="final-seal-closed" class="final-seal-wrapper py-8 reveal">
+          <button
+            id="break-final-seal-btn"
+            class="seal-medallion-btn"
+            type="button"
+            aria-label="Break the final seal"
+          >
+            <svg class="seal-svg" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="finalSealAura" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="var(--accent-bright)" stop-opacity="0.45" />
+                  <stop offset="65%" stop-color="var(--accent-deep)" stop-opacity="0.14" />
+                  <stop offset="100%" stop-color="#050507" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <circle cx="160" cy="160" r="144" fill="url(#finalSealAura)" class="seal-pulse" />
+
+              <g class="seal-spin-cw">
+                <circle cx="160" cy="160" r="146" class="dyn-stroke-bright" stroke-width="1" stroke-dasharray="4 6" opacity="0.62" />
+                <circle cx="160" cy="160" r="132" class="dyn-stroke-mid" stroke-width="1.2" opacity="0.72" />
+                <!-- 12 Ornamental Star Spokes -->
+                <polygon
+                  points="160,26 174,146 294,160 174,174 160,294 146,174 26,160 146,146"
+                  class="dyn-stroke-bright"
+                  stroke-width="0.9"
+                  opacity="0.48"
+                />
+                <polygon
+                  points="160,26 174,146 294,160 174,174 160,294 146,174 26,160 146,146"
+                  transform="rotate(45 160 160)"
+                  class="dyn-stroke-mid"
+                  stroke-width="0.85"
+                  opacity="0.42"
+                />
+              </g>
+
+              <g class="seal-spin-ccw">
+                <circle cx="160" cy="160" r="100" stroke="rgba(245, 239, 241, 0.16)" stroke-width="0.9" />
+                <rect x="86" y="86" width="148" height="148" class="dyn-stroke-bright" stroke-width="0.95" opacity="0.52" />
+                <rect x="86" y="86" width="148" height="148" transform="rotate(45 160 160)" class="dyn-stroke-mid" stroke-width="0.95" opacity="0.58" />
+              </g>
+
+              <circle cx="160" cy="160" r="74" fill="#060509" class="dyn-stroke-bright" stroke-width="1.4" />
+              <circle cx="160" cy="160" r="65" fill="none" stroke="rgba(245, 239, 241, 0.14)" stroke-width="0.75" />
+
+              <!-- Crescent Moon & Eight-Pointed Star Emblem (Strictly Non-Romantic) -->
+              <path
+                d="M167 125 A26 26 0 1 0 167 177 A20 20 0 1 1 167 125 Z"
+                class="dyn-stroke-bright"
+                stroke-width="1.35"
+                fill="rgba(var(--accent-mid-rgb), 0.24)"
+              />
+              <polygon
+                points="178,139 180.5,146 187.5,148.5 180.5,151 178,158 175.5,151 168.5,148.5 175.5,146"
+                fill="#f5eff1"
+              />
+              <text
+                x="160"
+                y="204"
+                text-anchor="middle"
+                fill="#f5eff1"
+                font-family="Cinzel, Georgia, serif"
+                font-size="9.5"
+                letter-spacing="4"
+              >UNSEAL</text>
+            </svg>
+          </button>
+
+          <p class="mt-8 font-serif italic text-2xl text-[#f5eff1]/92 text-center">
+            Break the Final Seal
+          </p>
+          <p class="mt-2 text-xs uppercase tracking-[0.22em] text-[#b9adb1]/75 text-center">
+            A quiet word of forgiveness &amp; a companion beneath the stars
+          </p>
+        </div>
+
+        <!-- STATE 2: REVEALED NOCTURNAL CAT & TRANQUILITY SANCTUARY -->
+        <div id="final-sanctuary" class="final-sanctuary">
+          <div class="cat-sanctuary-stage p-6 sm:p-10 md:p-14">
+            <!-- Animated Nocturnal Firefly & Starlight Canvas -->
+            <canvas id="cat-sanctuary-canvas" aria-hidden="true"></canvas>
+
+            <span class="corner-mark corner-tl" style="z-index: 3;" aria-hidden="true"></span>
+            <span class="corner-mark corner-tr" style="z-index: 3;" aria-hidden="true"></span>
+            <span class="corner-mark corner-bl" style="z-index: 3;" aria-hidden="true"></span>
+            <span class="corner-mark corner-br" style="z-index: 3;" aria-hidden="true"></span>
+
+            <!-- Foreground Sanctuary Content -->
+            <div class="relative z-10 text-center">
+              <span class="section-eyebrow">In Sincere Respect &amp; Peace</span>
+
+              <h3 class="mt-5 font-serif text-4xl sm:text-5xl md:text-6xl font-light text-[#f2f5f8] tracking-wide">
+                Peace &amp; Forgiveness, <span class="dyn-text-bright italic">Mariam</span>
+                <span class="font-arabic text-3xl sm:text-4xl text-[#f2f5f8]/90 mr-2" lang="ar" dir="rtl">(مَرْيَم)</span>
+              </h3>
+
+              <p class="mt-4 font-serif italic text-lg sm:text-xl text-[#aeb8c2]/92 max-w-2xl mx-auto leading-relaxed">
+                If any word or moment ever caused even a passing shadow of sadness, I ask for your
+                gentle pardon with complete sincerity. May your days always be light, your mind
+                untroubled, and your path surrounded by lasting tranquility and happiness.
+              </p>
+
+              <div class="luminous-divider max-w-md mx-auto my-8"></div>
+
+              <!-- Two Verified Quranic Verses — Each on Its Own Clean Line -->
+              <div class="max-w-3xl mx-auto space-y-5">
+                <div
+                  class="rounded-2xl px-4 py-5 sm:px-6"
+                  style="background: rgba(6, 10, 12, 0.72); border: 1px solid var(--border-subtle);"
+                >
+                  <span class="quran-verse-line text-center" lang="ar" dir="rtl">
+                    لَا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ <span class="ayah-marker">﴿٨٧﴾</span>
+                  </span>
+                  <p class="mt-2 font-serif italic text-base sm:text-lg text-[#aeb8c2]/90">
+                    “There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers.”
+                  </p>
+                  <p class="mt-1.5 text-[11px] uppercase tracking-[0.24em] dyn-text-bright font-display">
+                    Surah Al-Anbiya · 21 : 87
+                  </p>
+                </div>
+
+                <div
+                  class="rounded-2xl px-4 py-5 sm:px-6"
+                  style="background: rgba(6, 10, 12, 0.72); border: 1px solid var(--border-subtle);"
+                >
+                  <span class="quran-verse-line text-center" lang="ar" dir="rtl">
+                    وَلْيَعْفُوا وَلْيَصْفَحُوا ۗ أَلَا تُحِبُّونَ أَن يَغْفِرَ اللَّهُ لَكُمْ <span class="ayah-marker">﴿٢٢﴾</span>
+                  </span>
+                  <p class="mt-2 font-serif italic text-base sm:text-lg text-[#aeb8c2]/90">
+                    “And let them pardon and overlook. Would you not like that Allah should forgive you?”
+                  </p>
+                  <p class="mt-1.5 text-[11px] uppercase tracking-[0.24em] dyn-text-bright font-display">
+                    Surah An-Nur · 24 : 22
+                  </p>
+                </div>
+              </div>
+
+              <!-- Detailed Multi-Layered Artistic Nocturnal Celestial Cat Illustration -->
+              <div class="cat-svg-container mt-8 sm:mt-10">
+                <svg
+                  id="nocturnal-cat-svg"
+                  class="nocturnal-cat-svg"
+                  viewBox="0 0 900 430"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  role="img"
+                  aria-label="Serene nocturnal celestial cat sitting poised on a luminous crescent moon"
+                >
+                  <defs>
+                    <linearGradient id="catCoatGrad" x1="30%" y1="10%" x2="75%" y2="90%">
+                      <stop offset="0%" stop-color="#2c3d52" />
+                      <stop offset="45%" stop-color="#1d2838" />
+                      <stop offset="85%" stop-color="#151d29" />
+                      <stop offset="100%" stop-color="#0f151f" />
+                    </linearGradient>
+
+                    <linearGradient id="catRuffGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                      <stop offset="0%" stop-color="#f5eff1" />
+                      <stop offset="52%" stop-color="#e5dccf" />
+                      <stop offset="100%" stop-color="#b8ac9c" />
+                    </linearGradient>
+
+                    <linearGradient id="crescentMoonGrad" x1="15%" y1="15%" x2="85%" y2="85%">
+                      <stop offset="0%" stop-color="#f5eff1" />
+                      <stop offset="48%" stop-color="#e5dccf" />
+                      <stop offset="100%" stop-color="#a89c8c" />
+                    </linearGradient>
+
+                    <linearGradient id="catRimLight" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="var(--accent-bright)" stop-opacity="0.92" />
+                      <stop offset="50%" stop-color="#f5eff1" stop-opacity="0.88" />
+                      <stop offset="100%" stop-color="var(--accent-bright)" stop-opacity="0.78" />
+                    </linearGradient>
+
+                    <filter id="catBioGlow" x="-30%" y="-30%" width="160%" height="160%">
+                      <feGaussianBlur stdDeviation="3.2" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
+
+                  <!-- Subtle Volumetric Aura Behind the Crescent & Cat -->
+                  <ellipse
+                    cx="450"
+                    cy="225"
+                    rx="275"
+                    ry="135"
+                    fill="var(--accent-mid)"
+                    opacity="0.10"
+                    filter="url(#catBioGlow)"
+                  />
+
+                  <!-- Celestial Orbital Filigree Arc Behind Cat -->
+                  <circle
+                    cx="450"
+                    cy="220"
+                    r="168"
+                    stroke="rgba(245, 239, 241, 0.08)"
+                    stroke-width="0.9"
+                    stroke-dasharray="4 8"
+                  />
+                  <circle
+                    cx="450"
+                    cy="220"
+                    r="142"
+                    stroke="var(--accent-bright)"
+                    stroke-width="0.7"
+                    opacity="0.24"
+                  />
+
+                  <!-- Luminous Crescent Moon Cradle -->
+                  <path
+                    d="M312 136
+                       A152 152 0 1 0 604 282
+                       A124 124 0 1 1 312 136 Z"
+                    fill="url(#crescentMoonGrad)"
+                    stroke="url(#catRimLight)"
+                    stroke-width="1.5"
+                    opacity="0.92"
+                  />
+
+                  <!-- Subtle Lunar Crater & Filigree Texture on Crescent -->
+                  <g stroke="#8e8273" stroke-width="0.9" opacity="0.38">
+                    <path d="M294 218 C306 276 352 332 426 352" />
+                    <path d="M308 242 C324 294 374 338 446 350" />
+                    <circle cx="322" cy="276" r="6" fill="none" />
+                    <circle cx="368" cy="326" r="4.5" fill="none" />
+                    <circle cx="496" cy="342" r="5" fill="none" />
+                  </g>
+
+                  <!-- Animated Gracefully Swaying Tail -->
+                  <g class="cat-tail-group">
+                    <path
+                      d="M376 286
+                         C324 292 276 266 254 222
+                         C238 190 248 152 274 138
+                         C288 130 302 140 294 154
+                         C278 178 282 212 308 234
+                         C330 252 356 258 384 256 Z"
+                      fill="url(#catCoatGrad)"
+                      stroke="url(#catRimLight)"
+                      stroke-width="1.45"
+                    />
+                    <path
+                      d="M254 222 C238 190 248 152 274 138 C288 130 302 140 294 154 C282 172 280 194 288 212 C276 218 264 221 254 222 Z"
+                      fill="url(#catRuffGrad)"
+                      opacity="0.88"
+                    />
+                  </g>
+
+                  <!-- Main Seated Cat Silhouette & Breathing Chest -->
+                  <g class="cat-chest-breathe">
+                    <path
+                      d="M372 292
+                         C354 264 364 212 392 178
+                         C404 162 414 148 416 134
+                         L488 134
+                         C494 154 508 176 516 206
+                         C526 244 516 282 496 296
+                         C462 304 404 304 372 292 Z"
+                      fill="url(#catCoatGrad)"
+                      stroke="url(#catRimLight)"
+                      stroke-width="1.6"
+                    />
+
+                    <!-- Layered Pearl-Ivory Chest Ruff -->
+                    <path
+                      d="M424 144
+                         C420 174 424 210 442 238
+                         C450 248 462 248 470 236
+                         C484 212 486 176 480 144 Z"
+                      fill="url(#catRuffGrad)"
+                      opacity="0.94"
+                    />
+                    <g stroke="#8c8070" stroke-width="1" stroke-linecap="round" opacity="0.55">
+                      <path d="M438 164 C440 186 444 208 450 226" />
+                      <path d="M454 160 C454 188 454 212 456 234" />
+                      <path d="M468 166 C466 188 462 208 458 224" />
+                    </g>
+
+                    <!-- Front Tucked Legs & Delicate Paws Resting on the Crescent -->
+                    <path
+                      d="M424 222 L422 288 C422 298 446 300 448 288 L450 232 Z"
+                      fill="url(#catCoatGrad)"
+                      stroke="rgba(245, 239, 241, 0.32)"
+                      stroke-width="1.1"
+                    />
+                    <path
+                      d="M456 232 L458 288 C458 300 482 298 482 288 L480 222 Z"
+                      fill="url(#catCoatGrad)"
+                      stroke="rgba(245, 239, 241, 0.32)"
+                      stroke-width="1.1"
+                    />
+                    <ellipse cx="435" cy="292" rx="13" ry="7" fill="url(#catRuffGrad)" />
+                    <ellipse cx="469" cy="292" rx="13" ry="7" fill="url(#catRuffGrad)" />
+                  </g>
+
+                  <!-- Sculpted Cat Head, Ears, Serene Blinking Eyes & Whiskers -->
+                  <g>
+                    <g class="cat-ear-twitch">
+                      <path
+                        d="M402 104 L390 48 L434 78 Z"
+                        fill="url(#catCoatGrad)"
+                        stroke="url(#catRimLight)"
+                        stroke-width="1.5"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M406 98 L398 62 L426 82 Z"
+                        fill="var(--accent-mid)"
+                        opacity="0.45"
+                      />
+                    </g>
+
+                    <path
+                      d="M502 104 L514 48 L470 78 Z"
+                      fill="url(#catCoatGrad)"
+                      stroke="url(#catRimLight)"
+                      stroke-width="1.5"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M498 98 L506 62 L478 82 Z"
+                      fill="var(--accent-mid)"
+                      opacity="0.45"
+                    />
+
+                    <path
+                      d="M400 108
+                         C398 84 422 70 452 70
+                         C482 70 506 84 504 108
+                         C502 132 480 146 452 146
+                         C424 146 402 132 400 108 Z"
+                      fill="url(#catCoatGrad)"
+                      stroke="url(#catRimLight)"
+                      stroke-width="1.55"
+                    />
+
+                    <!-- Forehead Starlight Crescent Mark -->
+                    <path
+                      d="M448 80 A6 6 0 1 0 456 80 A4.5 4.5 0 1 1 448 80 Z"
+                      fill="var(--accent-bright)"
+                      opacity="0.85"
+                    />
+
+                    <!-- Calm, Softly Blinking Starlit Eyes -->
+                    <g class="cat-eyes-blink">
+                      <path
+                        d="M420 106 Q431 99 441 106 Q431 112 420 106 Z"
+                        fill="var(--accent-bright)"
+                        opacity="0.88"
+                      />
+                      <path
+                        d="M419 105 Q431 112 442 105"
+                        stroke="#f5eff1"
+                        stroke-width="1.4"
+                        stroke-linecap="round"
+                        fill="none"
+                      />
+
+                      <path
+                        d="M463 106 Q473 99 484 106 Q473 112 463 106 Z"
+                        fill="var(--accent-bright)"
+                        opacity="0.88"
+                      />
+                      <path
+                        d="M462 105 Q473 112 485 105"
+                        stroke="#f5eff1"
+                        stroke-width="1.4"
+                        stroke-linecap="round"
+                        fill="none"
+                      />
+                    </g>
+
+                    <!-- Delicate Nose & Gentle Calm Expression -->
+                    <polygon points="449,117 455,117 452,121" fill="var(--accent-bright)" />
+                    <path
+                      d="M452 121 L452 125 M444 126 Q448 129 452 125 Q456 129 460 126"
+                      stroke="#f5eff1"
+                      stroke-width="1.15"
+                      stroke-linecap="round"
+                      fill="none"
+                      opacity="0.85"
+                    />
+
+                    <!-- Fine Luminous Whiskers -->
+                    <g stroke="rgba(245, 239, 241, 0.55)" stroke-width="0.95" stroke-linecap="round">
+                      <path d="M412 116 Q382 112 356 118" />
+                      <path d="M412 122 Q382 123 358 131" />
+                      <path d="M414 128 Q388 133 368 143" />
+
+                      <path d="M492 116 Q522 112 548 118" />
+                      <path d="M492 122 Q522 123 546 131" />
+                      <path d="M490 128 Q516 133 536 143" />
+                    </g>
+                  </g>
+
+                  <!-- Bioluminescent Stardust Speckles & Floating Star Motes -->
+                  <g filter="url(#catBioGlow)">
+                    <circle cx="394" cy="212" r="1.8" fill="#f5eff1" opacity="0.78" />
+                    <circle cx="404" cy="244" r="1.5" class="dyn-fill-bright" opacity="0.88" />
+                    <circle cx="496" cy="224" r="1.9" fill="#f5eff1" opacity="0.74" />
+                    <circle cx="488" cy="256" r="1.5" class="dyn-fill-bright" opacity="0.84" />
+                    <circle cx="384" cy="272" r="1.6" fill="#f5eff1" opacity="0.70" />
+
+                    <!-- Floating 4-Pointed Celestial Stars Around the Cat -->
+                    <polygon
+                      points="612,118 614.5,125 621.5,127.5 614.5,130 612,137 609.5,130 602.5,127.5 609.5,125"
+                      fill="#f5eff1"
+                      opacity="0.85"
+                    />
+                    <polygon
+                      points="286,96 288,101.5 293.5,103.5 288,105.5 286,111 284,105.5 278.5,103.5 284,101.5"
+                      class="dyn-fill-bright"
+                      opacity="0.9"
+                    />
+                    <circle cx="648" cy="212" r="2.2" class="dyn-fill-bright" opacity="0.75" />
+                    <circle cx="242" cy="276" r="2.0" fill="#f5eff1" opacity="0.68" />
+                  </g>
+                </svg>
+              </div>
+
+              <p class="mt-2 text-[11px] uppercase tracking-[0.22em] text-[#7b6e73]">
+                Tap the nocturnal cat for a gentle purr &amp; chime
+              </p>
+
+              <!-- Sanctuary Action Row -->
+              <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+                <button id="copy-prayer-btn" type="button" class="luxury-btn">
+                  Copy Verses
+                </button>
+                <button id="return-top-btn" type="button" class="luxury-btn">
+                  Return to Top
+                </button>
+                <button id="reseal-all-btn" type="button" class="luxury-btn">
+                  Close Opening Seal
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtle Footer Signature -->
+        <footer class="mt-16 text-center">
+          <p class="font-arabic text-2xl dyn-text-bright" lang="ar" dir="rtl">لِـ مَرْيَـم</p>
+          <p class="mt-3 text-[10px] uppercase tracking-[0.32em] text-[#6e7985]">
+            Emerald ↔ Amethyst Edition · Peace &amp; Remembrance
+          </p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Container (Zero alert/confirm dialogs) -->
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- =========================================================================
+       MODULAR APPLICATION ARCHITECTURE (MOBILE-OPTIMIZED PURE ES6 JAVASCRIPT)
+       ========================================================================= -->
+  <script>
+    'use strict';
+
+    /* =========================================================================
+       MOBILE / TOUCH ENVIRONMENT DETECTION & DPR BUDGETING
+       ========================================================================= */
+    const IS_MOBILE = window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
+    const CANVAS_DPR = Math.min(window.devicePixelRatio || 1, IS_MOBILE ? 1.25 : 2);
+    const MOBILE_FRAME_MS = IS_MOBILE ? 33 : 0; // ~30fps budget on mobile for secondary canvases
+
+    /* =========================================================================
+       MODULE 0: UNIFIED MASTER RAF SCHEDULER & PAGE VISIBILITY GATE
+       Runs a single requestAnimationFrame loop for the entire page and pauses
+       automatically when the tab/app is hidden.
+       ========================================================================= */
+    class MasterScheduler {
+      constructor() {
+        this.tasks = [];
+        this.running = false;
+        this.rafId = null;
+        this.loop = this.loop.bind(this);
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) {
+            this.pause();
+          } else {
+            this.start();
+          }
+        });
+      }
+
+      add(task) {
+        this.tasks.push(task);
+      }
+
+      start() {
+        if (this.running || document.hidden) return;
+        this.running = true;
+        this.rafId = requestAnimationFrame(this.loop);
+      }
+
+      pause() {
+        this.running = false;
+        if (this.rafId !== null) {
+          cancelAnimationFrame(this.rafId);
+          this.rafId = null;
+        }
+      }
+
+      loop(now) {
+        if (!this.running) return;
+        for (let i = 0; i < this.tasks.length; i++) {
+          this.tasks[i].step(now);
+        }
+        this.rafId = requestAnimationFrame(this.loop);
+      }
+    }
+
+    /* =========================================================================
+       MODULE 1: GLOBAL CONTINUOUS CHROMATIC ENGINE (EMERALD <-> AMETHYST)
+       ========================================================================= */
+    class ChromaticEngine {
+      constructor() {
+        this.cycleDurationMs = 32000;
+        this.startTime = performance.now();
+
+        // Phase A: Emerald Obsidian
+        this.emerald = {
+          bg: [4, 8, 7],          // #040807
+          velvet: [8, 15, 13],    // #080f0d
+          deep: [16, 118, 92],    // #10765c
+          mid: [38, 178, 140],    // #26b28c
+          bright: [118, 235, 198],// #76ebc6
+        };
+
+        // Phase B: Amethyst Obsidian
+        this.amethyst = {
+          bg: [6, 5, 11],         // #06050b
+          velvet: [12, 10, 20],   // #0c0a14
+          deep: [94, 53, 156],    // #5e359c
+          mid: [148, 96, 228],    // #9460e4
+          bright: [200, 162, 255],// #c8a2ff
+        };
+
+        this.t = 0;
+        this.current = {
+          bg: [...this.emerald.bg],
+          velvet: [...this.emerald.velvet],
+          deep: [...this.emerald.deep],
+          mid: [...this.emerald.mid],
+          bright: [...this.emerald.bright],
+        };
+
+        this.phaseLabelEl = document.getElementById('chromatic-phase-label');
+        this.root = document.documentElement;
+        this.lastCssUpdate = 0;
+        this.cssIntervalMs = IS_MOBILE ? 110 : 100;
+        this.lastPhaseText = '';
+
+        this.applyToRoot();
+      }
+
+      lerp(a, b, t) {
+        return a + (b - a) * t;
+      }
+
+      lerpRGB(c1, c2, t) {
+        return [
+          Math.round(this.lerp(c1[0], c2[0], t)),
+          Math.round(this.lerp(c1[1], c2[1], t)),
+          Math.round(this.lerp(c1[2], c2[2], t)),
+        ];
+      }
+
+      rgbToHex(rgb) {
+        return (
+          '#' +
+          rgb
+            .map((v) => Math.max(0, Math.min(255, v)).toString(16).padStart(2, '0'))
+            .join('')
+        );
+      }
+
+      rgba(channelKey, alpha = 1) {
+        const c = this.current[channelKey] || this.current.mid;
+        return `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${alpha.toFixed(3)})`;
+      }
+
+      step(now) {
+        const elapsed = now - this.startTime;
+        const phaseAngle = (elapsed / this.cycleDurationMs) * Math.PI * 2;
+        this.t = (1 - Math.cos(phaseAngle)) * 0.5;
+
+        this.current.bg = this.lerpRGB(this.emerald.bg, this.amethyst.bg, this.t);
+        this.current.velvet = this.lerpRGB(this.emerald.velvet, this.amethyst.velvet, this.t);
+        this.current.deep = this.lerpRGB(this.emerald.deep, this.amethyst.deep, this.t);
+        this.current.mid = this.lerpRGB(this.emerald.mid, this.amethyst.mid, this.t);
+        this.current.bright = this.lerpRGB(this.emerald.bright, this.amethyst.bright, this.t);
+
+        if (now - this.lastCssUpdate >= this.cssIntervalMs) {
+          this.lastCssUpdate = now;
+          this.applyToRoot();
+        }
+      }
+
+      applyToRoot() {
+        const s = this.root.style;
+        const { bg, velvet, deep, mid, bright } = this.current;
+
+        s.setProperty('--bg-obsidian', this.rgbToHex(bg));
+        s.setProperty('--bg-velvet', this.rgbToHex(velvet));
+        s.setProperty('--accent-deep', this.rgbToHex(deep));
+        s.setProperty('--accent-mid', this.rgbToHex(mid));
+        s.setProperty('--accent-bright', this.rgbToHex(bright));
+
+        s.setProperty('--accent-deep-rgb', `${deep[0]}, ${deep[1]}, ${deep[2]}`);
+        s.setProperty('--accent-mid-rgb', `${mid[0]}, ${mid[1]}, ${mid[2]}`);
+        s.setProperty('--accent-bright-rgb', `${bright[0]}, ${bright[1]}, ${bright[2]}`);
+
+        s.setProperty('--accent-glow-soft', `rgba(${mid[0]}, ${mid[1]}, ${mid[2]}, 0.16)`);
+        s.setProperty('--accent-glow-med', `rgba(${mid[0]}, ${mid[1]}, ${mid[2]}, 0.34)`);
+        s.setProperty('--accent-glow-strong', `rgba(${bright[0]}, ${bright[1]}, ${bright[2]}, 0.55)`);
+        s.setProperty('--border-hairline', `rgba(${mid[0]}, ${mid[1]}, ${mid[2]}, 0.24)`);
+        s.setProperty('--border-hover', `rgba(${bright[0]}, ${bright[1]}, ${bright[2]}, 0.48)`);
+
+        if (this.phaseLabelEl) {
+          const nextText =
+            this.t < 0.25
+              ? 'Emerald Obsidian'
+              : this.t > 0.75
+              ? 'Amethyst Obsidian'
+              : 'Emerald ↔ Amethyst';
+          if (nextText !== this.lastPhaseText) {
+            this.lastPhaseText = nextText;
+            this.phaseLabelEl.textContent = nextText;
+          }
+        }
+      }
+    }
+
+    /* =========================================================================
+       MODULE 2: NON-INTRUSIVE TOAST NOTIFICATION MANAGER
+       ========================================================================= */
+    class ToastManager {
+      constructor(containerId) {
+        this.container = document.getElementById(containerId);
+      }
+
+      show(message, duration = 3200) {
+        if (!this.container) return;
+        const el = document.createElement('div');
+        el.className = 'toast-item';
+        el.textContent = message;
+        this.container.appendChild(el);
+
+        requestAnimationFrame(() => {
+          el.classList.add('show');
+        });
+
+        setTimeout(() => {
+          el.classList.remove('show');
+          setTimeout(() => el.remove(), 380);
+        }, duration);
+      }
+    }
+
+    /* =========================================================================
+       MODULE 3: LIGHTWEIGHT GRAND PIANO SYNTHESIZER & 32-BAR NOCTURNE IN D MINOR
+       Includes gentle feline purr & chime synthesis for the nocturnal cat
+       ========================================================================= */
+    class GrandPianoEngine {
+      constructor() {
+        this.ctx = null;
+        this.masterGain = null;
+        this.dryGain = null;
+        this.delayInput = null;
+        this.isPlaying = false;
+        this.volume = 0.15;
+
+        this.activeVoices = 0;
+        this.maxVoices = IS_MOBILE ? 10 : 16;
+
+        this.bpm = 64;
+        this.secondsPerBeat = 60 / this.bpm;
+        this.stepDuration = this.secondsPerBeat / 2;
+        this.totalBars = 32;
+        this.totalSteps = this.totalBars * 8;
+        this.currentStep = 0;
+        this.nextNoteTime = 0;
+        this.schedulerTimer = null;
+
+        this.score = this.composeNocturneScore();
+      }
+
+      midiToFreq(midi) {
+        return 440 * Math.pow(2, (midi - 69) / 12);
+      }
+
+      composeNocturneScore() {
+        const events = Array.from({ length: this.totalSteps }, () => []);
+
+        const addLHArpeggio = (barIndex, notes, velBase = 0.24) => {
+          const baseStep = barIndex * 8;
+          const pattern = [0, 1, 2, 3, 2, 1, 3, 2];
+          pattern.forEach((pIdx, stepOffset) => {
+            const midi = notes[pIdx % notes.length];
+            const accent = stepOffset === 0 ? 1.15 : stepOffset === 4 ? 0.92 : 0.78;
+            events[baseStep + stepOffset].push({
+              midi,
+              vel: velBase * accent,
+              dur: stepOffset === 0 ? 2.8 : 1.55,
+              hand: 'LH',
+            });
+          });
+        };
+
+        const addRHMelody = (barIndex, melodyList) => {
+          const baseStep = barIndex * 8;
+          melodyList.forEach(([offset, midi, durBeats, vel]) => {
+            events[baseStep + offset].push({
+              midi,
+              vel,
+              dur: durBeats * this.secondsPerBeat,
+              hand: 'RH',
+            });
+          });
+        };
+
+        // SECTION A: BARS 1–8
+        addLHArpeggio(0, [38, 45, 50, 53], 0.22);
+        addRHMelody(0, [[0, 62, 2.5, 0.34], [5, 65, 1.5, 0.30]]);
+        addLHArpeggio(1, [34, 41, 46, 50], 0.22);
+        addRHMelody(1, [[0, 69, 2.0, 0.35], [4, 67, 1.0, 0.30], [6, 65, 1.0, 0.29]]);
+        addLHArpeggio(2, [41, 48, 53, 57], 0.22);
+        addRHMelody(2, [[0, 64, 1.5, 0.33], [3, 65, 0.5, 0.28], [4, 69, 2.0, 0.34]]);
+        addLHArpeggio(3, [40, 48, 52, 55], 0.21);
+        addRHMelody(3, [[0, 67, 3.0, 0.32], [6, 64, 1.0, 0.27]]);
+        addLHArpeggio(4, [43, 50, 53, 58], 0.22);
+        addRHMelody(4, [[0, 65, 2.0, 0.34], [4, 64, 1.0, 0.30], [6, 62, 1.0, 0.29]]);
+        addLHArpeggio(5, [41, 45, 50, 53], 0.21);
+        addRHMelody(5, [[0, 60, 1.0, 0.29], [2, 62, 2.0, 0.33], [6, 65, 1.0, 0.30]]);
+        addLHArpeggio(6, [33, 40, 45, 50], 0.21);
+        addRHMelody(6, [[0, 64, 2.5, 0.33], [5, 62, 1.5, 0.28]]);
+        addLHArpeggio(7, [33, 40, 43, 49], 0.20);
+        addRHMelody(7, [[0, 61, 3.0, 0.30], [6, 64, 1.0, 0.28]]);
+
+        // SECTION A': BARS 9–16
+        addLHArpeggio(8, [38, 45, 52, 53], 0.24);
+        addRHMelody(8, [[0, 69, 2.0, 0.38], [4, 72, 1.0, 0.35], [6, 70, 1.0, 0.34]]);
+        addLHArpeggio(9, [34, 41, 45, 50], 0.24);
+        addRHMelody(9, [[0, 69, 2.5, 0.36], [5, 65, 1.5, 0.31]]);
+        addLHArpeggio(10, [36, 43, 48, 52], 0.23);
+        addRHMelody(10, [[0, 67, 1.5, 0.35], [3, 69, 0.5, 0.31], [4, 67, 1.0, 0.32], [6, 64, 1.0, 0.30]]);
+        addLHArpeggio(11, [41, 48, 52, 57], 0.23);
+        addRHMelody(11, [[0, 65, 3.0, 0.35], [6, 69, 1.0, 0.31]]);
+        addLHArpeggio(12, [43, 50, 53, 58], 0.24);
+        addRHMelody(12, [[0, 70, 2.0, 0.37], [4, 69, 1.0, 0.33], [6, 67, 1.0, 0.32]]);
+        addLHArpeggio(13, [34, 41, 46, 50], 0.23);
+        addRHMelody(13, [[0, 65, 2.0, 0.34], [4, 62, 2.0, 0.31]]);
+        addLHArpeggio(14, [33, 40, 45, 49], 0.22);
+        addRHMelody(14, [[0, 64, 2.0, 0.33], [4, 61, 2.0, 0.30]]);
+        addLHArpeggio(15, [38, 45, 50, 53], 0.21);
+        addRHMelody(15, [[0, 62, 3.5, 0.32], [7, 65, 0.5, 0.27]]);
+
+        // SECTION B: BARS 17–24
+        addLHArpeggio(16, [41, 48, 52, 57], 0.25);
+        addRHMelody(16, [[0, 72, 2.0, 0.40], [4, 69, 1.0, 0.35], [6, 72, 1.0, 0.36]]);
+        addLHArpeggio(17, [40, 48, 52, 55], 0.24);
+        addRHMelody(17, [[0, 74, 2.0, 0.40], [4, 72, 1.0, 0.35], [6, 67, 1.0, 0.32]]);
+        addLHArpeggio(18, [38, 45, 48, 53], 0.24);
+        addRHMelody(18, [[0, 69, 2.5, 0.38], [5, 65, 1.5, 0.32]]);
+        addLHArpeggio(19, [34, 41, 45, 50], 0.24);
+        addRHMelody(19, [[0, 69, 1.5, 0.36], [3, 70, 0.5, 0.32], [4, 69, 1.0, 0.33], [6, 65, 1.0, 0.30]]);
+        addLHArpeggio(20, [43, 50, 53, 58], 0.24);
+        addRHMelody(20, [[0, 67, 2.0, 0.36], [4, 70, 2.0, 0.36]]);
+        addLHArpeggio(21, [36, 43, 46, 52], 0.24);
+        addRHMelody(21, [[0, 69, 1.5, 0.35], [3, 67, 0.5, 0.31], [4, 64, 2.0, 0.33]]);
+        addLHArpeggio(22, [41, 48, 53, 57], 0.23);
+        addRHMelody(22, [[0, 65, 2.5, 0.35], [5, 69, 1.5, 0.32]]);
+        addLHArpeggio(23, [33, 40, 43, 49], 0.22);
+        addRHMelody(23, [[0, 67, 2.0, 0.34], [4, 64, 1.0, 0.30], [6, 61, 1.0, 0.29]]);
+
+        // SECTION C: BARS 25–32
+        addLHArpeggio(24, [34, 41, 45, 50], 0.23);
+        addRHMelody(24, [[0, 65, 2.0, 0.36], [4, 69, 1.5, 0.35], [7, 67, 0.5, 0.30]]);
+        addLHArpeggio(25, [36, 43, 48, 52], 0.23);
+        addRHMelody(25, [[0, 67, 2.5, 0.35], [5, 64, 1.5, 0.30]]);
+        addLHArpeggio(26, [38, 45, 52, 53], 0.22);
+        addRHMelody(26, [[0, 65, 1.5, 0.34], [3, 64, 0.5, 0.30], [4, 62, 2.0, 0.33]]);
+        addLHArpeggio(27, [33, 40, 43, 48], 0.21);
+        addRHMelody(27, [[0, 60, 2.0, 0.31], [4, 64, 2.0, 0.30]]);
+        addLHArpeggio(28, [43, 50, 53, 58], 0.21);
+        addRHMelody(28, [[0, 62, 2.0, 0.32], [4, 65, 1.0, 0.30], [6, 64, 1.0, 0.28]]);
+        addLHArpeggio(29, [33, 40, 43, 50], 0.20);
+        addRHMelody(29, [[0, 62, 2.5, 0.30], [5, 61, 1.5, 0.27]]);
+        addLHArpeggio(30, [38, 45, 52, 53], 0.19);
+        addRHMelody(30, [[0, 64, 2.0, 0.29], [4, 62, 2.0, 0.28]]);
+
+        // Bar 32: Final Resting Dm9 Chord Roll
+        events[31 * 8 + 0].push({ midi: 38, vel: 0.22, dur: 4.0, hand: 'LH' });
+        events[31 * 8 + 1].push({ midi: 45, vel: 0.19, dur: 3.8, hand: 'LH' });
+        events[31 * 8 + 2].push({ midi: 50, vel: 0.19, dur: 3.6, hand: 'LH' });
+        events[31 * 8 + 3].push({ midi: 57, vel: 0.20, dur: 3.4, hand: 'RH' });
+        events[31 * 8 + 4].push({ midi: 62, vel: 0.22, dur: 3.2, hand: 'RH' });
+        events[31 * 8 + 5].push({ midi: 65, vel: 0.20, dur: 3.0, hand: 'RH' });
+
+        return events;
+      }
+
+      initContext() {
+        if (this.ctx) return true;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return false;
+          this.ctx = new AudioCtx();
+
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.setValueAtTime(this.volume, this.ctx.currentTime);
+          this.masterGain.connect(this.ctx.destination);
+
+          this.dryGain = this.ctx.createGain();
+          this.dryGain.gain.setValueAtTime(0.78, this.ctx.currentTime);
+          this.dryGain.connect(this.masterGain);
+
+          this.delayInput = this.ctx.createGain();
+          this.delayInput.gain.setValueAtTime(0.32, this.ctx.currentTime);
+
+          const delay = this.ctx.createDelay(1.0);
+          delay.delayTime.setValueAtTime(0.34, this.ctx.currentTime);
+
+          const dampFilter = this.ctx.createBiquadFilter();
+          dampFilter.type = 'lowpass';
+          dampFilter.frequency.setValueAtTime(1650, this.ctx.currentTime);
+
+          const feedback = this.ctx.createGain();
+          feedback.gain.setValueAtTime(0.38, this.ctx.currentTime);
+
+          this.delayInput.connect(delay);
+          delay.connect(dampFilter);
+          dampFilter.connect(feedback);
+          feedback.connect(delay);
+          dampFilter.connect(this.masterGain);
+
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      setVolume(val) {
+        this.volume = Math.max(0, Math.min(0.35, Number(val)));
+        if (this.ctx && this.masterGain) {
+          this.masterGain.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.08);
+        }
+      }
+
+      triggerPianoNote(midi, velocity, duration, when) {
+        if (!this.ctx || !this.dryGain) return;
+        if (this.activeVoices >= this.maxVoices) return;
+
+        this.activeVoices++;
+        const freq = this.midiToFreq(midi);
+        const vel = Math.max(0.05, Math.min(0.65, velocity));
+        const dur = Math.max(0.55, duration);
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        const peakCutoff = Math.min(3200, freq * (3.0 + vel * 3.4));
+        filter.frequency.setValueAtTime(peakCutoff, when);
+        filter.frequency.exponentialRampToValueAtTime(Math.max(300, freq * 1.4), when + dur * 0.82);
+        filter.Q.setValueAtTime(0.6, when);
+
+        const noteGain = this.ctx.createGain();
+        noteGain.gain.setValueAtTime(0.0001, when);
+        noteGain.gain.linearRampToValueAtTime(vel * 0.54, when + 0.018);
+        noteGain.gain.exponentialRampToValueAtTime(vel * 0.21, when + 0.34);
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, when + dur + 0.65);
+
+        const osc1 = this.ctx.createOscillator();
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, when);
+        const g1 = this.ctx.createGain();
+        g1.gain.setValueAtTime(0.76, when);
+
+        const osc2 = this.ctx.createOscillator();
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(freq, when);
+        osc2.detune.setValueAtTime(1.6, when);
+        const g2 = this.ctx.createGain();
+        g2.gain.setValueAtTime(0.24, when);
+
+        const osc3 = this.ctx.createOscillator();
+        osc3.type = 'sine';
+        osc3.frequency.setValueAtTime(freq * 2, when);
+        const g3 = this.ctx.createGain();
+        g3.gain.setValueAtTime(0.13, when);
+        g3.gain.exponentialRampToValueAtTime(0.001, when + dur * 0.5);
+
+        osc1.connect(g1).connect(filter);
+        osc2.connect(g2).connect(filter);
+        osc3.connect(g3).connect(filter);
+
+        filter.connect(noteGain);
+        noteGain.connect(this.dryGain);
+        noteGain.connect(this.delayInput);
+
+        const stopTime = when + dur + 0.72;
+        osc1.start(when);
+        osc2.start(when);
+        osc3.start(when);
+
+        osc1.stop(stopTime);
+        osc2.stop(stopTime);
+        osc3.stop(stopTime);
+
+        osc1.onended = () => {
+          this.activeVoices = Math.max(0, this.activeVoices - 1);
+          try {
+            osc1.disconnect();
+            osc2.disconnect();
+            osc3.disconnect();
+            g1.disconnect();
+            g2.disconnect();
+            g3.disconnect();
+            filter.disconnect();
+            noteGain.disconnect();
+          } catch (e) {}
+        };
+      }
+
+      playSoftAccentNote(midi = 69, vel = 0.22) {
+        if (!this.isPlaying || !this.ctx) return;
+        try {
+          if (this.ctx.state === 'suspended') return;
+          this.triggerPianoNote(midi, vel, 1.5, this.ctx.currentTime + 0.01);
+        } catch (err) {}
+      }
+
+      playCatPurrAndChime() {
+        if (!this.initContext()) return;
+        try {
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+          const now = this.ctx.currentTime + 0.02;
+          const dur = 1.85;
+
+          const baseOsc = this.ctx.createOscillator();
+          baseOsc.type = 'triangle';
+          baseOsc.frequency.setValueAtTime(56, now);
+          baseOsc.frequency.linearRampToValueAtTime(62, now + 0.85);
+          baseOsc.frequency.linearRampToValueAtTime(52, now + dur);
+
+          const lp = this.ctx.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.setValueAtTime(195, now);
+
+          const lfo = this.ctx.createOscillator();
+          lfo.type = 'sine';
+          lfo.frequency.setValueAtTime(25.5, now);
+
+          const lfoDepth = this.ctx.createGain();
+          lfoDepth.gain.setValueAtTime(0.45, now);
+
+          const modGain = this.ctx.createGain();
+          modGain.gain.setValueAtTime(0.55, now);
+
+          const env = this.ctx.createGain();
+          env.gain.setValueAtTime(0.0001, now);
+          env.gain.linearRampToValueAtTime(0.36, now + 0.30);
+          env.gain.setValueAtTime(0.32, now + 1.15);
+          env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+          baseOsc.connect(lp);
+          lfo.connect(lfoDepth).connect(modGain.gain);
+          lp.connect(modGain).connect(env).connect(this.masterGain);
+
+          baseOsc.start(now);
+          lfo.start(now);
+          baseOsc.stop(now + dur + 0.06);
+          lfo.stop(now + dur + 0.06);
+
+          baseOsc.onended = () => {
+            try {
+              baseOsc.disconnect();
+              lp.disconnect();
+              lfo.disconnect();
+              lfoDepth.disconnect();
+              modGain.disconnect();
+              env.disconnect();
+            } catch (e) {}
+          };
+
+          this.triggerPianoNote(69, 0.22, 1.8, now + 0.04);
+          this.triggerPianoNote(74, 0.20, 2.1, now + 0.16);
+        } catch (err) {}
+      }
+
+      scheduleSteps() {
+        if (!this.isPlaying || !this.ctx) return;
+        const lookaheadSec = 0.16;
+
+        while (this.nextNoteTime < this.ctx.currentTime + lookaheadSec) {
+          const stepNotes = this.score[this.currentStep];
+          if (stepNotes && stepNotes.length > 0) {
+            stepNotes.forEach((n) => {
+              const humanOffset = n.hand === 'RH' ? 0.008 : 0;
+              this.triggerPianoNote(n.midi, n.vel, n.dur, this.nextNoteTime + humanOffset);
+            });
+          }
+
+          this.nextNoteTime += this.stepDuration;
+          this.currentStep = (this.currentStep + 1) % this.totalSteps;
+        }
+      }
+
+      start() {
+        if (!this.initContext()) return false;
+        try {
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+          if (this.isPlaying) return true;
+
+          this.isPlaying = true;
+          this.nextNoteTime = this.ctx.currentTime + 0.12;
+          this.schedulerTimer = setInterval(() => this.scheduleSteps(), 55);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      stop() {
+        this.isPlaying = false;
+        if (this.schedulerTimer) {
+          clearInterval(this.schedulerTimer);
+          this.schedulerTimer = null;
+        }
+      }
+
+      toggle() {
+        if (this.isPlaying) {
+          this.stop();
+        } else {
+          this.start();
+        }
+        return this.isPlaying;
+      }
+    }
+
+    /* =========================================================================
+       MODULE 4: FULL-SCREEN INTERACTIVE ATMOSPHERE CANVAS (MOBILE-BUDGETED)
+       ========================================================================= */
+    class AtmosphereCanvas {
+      constructor(canvasId, chroma) {
+        this.canvas = document.getElementById(canvasId);
+        if (!this.canvas) return;
+        this.ctx = this.canvas.getContext('2d', { alpha: true });
+        this.chroma = chroma;
+        this.dpr = CANVAS_DPR;
+        this.width = 0;
+        this.height = 0;
+        this.particles = [];
+        this.ripples = [];
+        this.pointer = { x: -9999, y: -9999, active: false };
+        this.time = 0;
+        this.lastStep = 0;
+
+        this.resize();
+        this.populate();
+        this.bindEvents();
+      }
+
+      resize() {
+        this.width = window.innerWidth;
+        this.height = window.innerHeight;
+        this.canvas.width = Math.floor(this.width * this.dpr);
+        this.canvas.height = Math.floor(this.height * this.dpr);
+        this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+      }
+
+      populate() {
+        const count = IS_MOBILE
+          ? 28
+          : Math.min(65, Math.max(34, Math.floor((this.width * this.height) / 24000)));
+        this.particles = [];
+        for (let i = 0; i < count; i++) {
+          this.particles.push(this.createParticle(true));
+        }
+      }
+
+      createParticle(randomY = false) {
+        return {
+          x: Math.random() * this.width,
+          y: randomY ? Math.random() * this.height : this.height + 18,
+          vx: (Math.random() - 0.5) * 0.24,
+          vy: -(0.14 + Math.random() * 0.30),
+          radius: 0.9 + Math.random() * 1.85,
+          alpha: 0.18 + Math.random() * 0.54,
+          phase: Math.random() * Math.PI * 2,
+          useAccent: Math.random() > 0.26,
+        };
+      }
+
+      addRipple(x, y) {
+        if (this.ripples.length > 6) this.ripples.shift();
+        this.ripples.push({
+          x,
+          y,
+          radius: 4,
+          maxRadius: 95 + Math.random() * 40,
+          alpha: 0.42,
+        });
+      }
+
+      bindEvents() {
+        let resizeTimer = null;
+        window.addEventListener(
+          'resize',
+          () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+              this.resize();
+              this.populate();
+            }, 150);
+          },
+          { passive: true }
+        );
+
+        window.addEventListener(
+          'mousemove',
+          (e) => {
+            this.pointer.x = e.clientX;
+            this.pointer.y = e.clientY;
+            this.pointer.active = true;
+          },
+          { passive: true }
+        );
+
+        window.addEventListener(
+          'mouseleave',
+          () => {
+            this.pointer.active = false;
+          },
+          { passive: true }
+        );
+
+        window.addEventListener(
+          'touchmove',
+          (e) => {
+            if (e.touches && e.touches[0]) {
+              this.pointer.x = e.touches[0].clientX;
+              this.pointer.y = e.touches[0].clientY;
+              this.pointer.active = true;
+            }
+          },
+          { passive: true }
+        );
+
+        window.addEventListener(
+          'click',
+          (e) => {
+            this.addRipple(e.clientX, e.clientY);
+          },
+          { passive: true }
+        );
+      }
+
+      step(now) {
+        if (!this.ctx) return;
+        if (MOBILE_FRAME_MS && now - this.lastStep < MOBILE_FRAME_MS) return;
+        const dtScale = this.lastStep ? Math.min(2.2, (now - this.lastStep) / 16.67) : 1;
+        this.lastStep = now;
+
+        this.time += 0.011 * dtScale;
+        const ctx = this.ctx;
+        ctx.clearRect(0, 0, this.width, this.height);
+
+        const maxLinkDist = IS_MOBILE ? 92 : 128;
+        const maxLinkDistSq = maxLinkDist * maxLinkDist;
+        const pointerRadius = 150;
+        const pointerRadiusSq = pointerRadius * pointerRadius;
+
+        const len = this.particles.length;
+        ctx.lineWidth = 0.65;
+
+        for (let i = 0; i < len; i++) {
+          const p = this.particles[i];
+          p.x += (p.vx + Math.sin(this.time + p.phase) * 0.14) * dtScale;
+          p.y += p.vy * dtScale;
+
+          if (this.pointer.active) {
+            const dx = this.pointer.x - p.x;
+            const dy = this.pointer.y - p.y;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < pointerRadiusSq && distSq > 1) {
+              const pull = (1 - distSq / pointerRadiusSq) * 0.014 * dtScale;
+              p.x += dx * pull;
+              p.y += dy * pull;
+            }
+          }
+
+          if (p.y < -20 || p.x < -20 || p.x > this.width + 20) {
+            this.particles[i] = this.createParticle(false);
+            continue;
+          }
+
+          for (let j = i + 1; j < len; j++) {
+            const q = this.particles[j];
+            const dx = p.x - q.x;
+            const dy = p.y - q.y;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < maxLinkDistSq) {
+              const lineAlpha = (1 - distSq / maxLinkDistSq) * 0.13;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = this.chroma.rgba('mid', lineAlpha);
+              ctx.stroke();
+            }
+          }
+
+          const twinkle = 0.78 + Math.sin(this.time * 2.2 + p.phase) * 0.22;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = p.useAccent
+            ? this.chroma.rgba('bright', p.alpha * twinkle)
+            : `rgba(242, 245, 248, ${(p.alpha * twinkle * 0.85).toFixed(3)})`;
+          ctx.fill();
+        }
+
+        for (let i = this.ripples.length - 1; i >= 0; i--) {
+          const r = this.ripples[i];
+          r.radius += 1.9 * dtScale;
+          r.alpha *= Math.pow(0.962, dtScale);
+
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+          ctx.strokeStyle = this.chroma.rgba('bright', r.alpha);
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          if (r.radius >= r.maxRadius || r.alpha < 0.01) {
+            this.ripples.splice(i, 1);
+          }
+        }
+      }
+    }
+
+    /* =========================================================================
+       MODULE 5: LUMINOUS PARTICLE BURST ENGINE (UNIFIED SCHEDULER)
+       ========================================================================= */
+    class ParticleBurstEngine {
+      constructor(canvasId, chroma) {
+        this.canvas = document.getElementById(canvasId);
+        this.ctx = this.canvas ? this.canvas.getContext('2d') : null;
+        this.chroma = chroma;
+        this.particles = [];
+        this.rings = [];
+        this.active = false;
+      }
+
+      trigger(cx, cy, count = 72) {
+        if (!this.canvas || !this.ctx) return;
+        const actualCount = IS_MOBILE ? Math.round(count * 0.6) : count;
+        this.canvas.width = Math.floor(window.innerWidth * CANVAS_DPR);
+        this.canvas.height = Math.floor(window.innerHeight * CANVAS_DPR);
+        this.ctx.setTransform(CANVAS_DPR, 0, 0, CANVAS_DPR, 0, 0);
+
+        this.rings.push(
+          { x: cx, y: cy, r: 16, maxR: 250, alpha: 0.85, speed: 5.5 },
+          { x: cx, y: cy, r: 8, maxR: 180, alpha: 0.65, speed: 3.8 }
+        );
+
+        for (let i = 0; i < actualCount; i++) {
+          const angle = (Math.PI * 2 * i) / actualCount + (Math.random() - 0.5) * 0.22;
+          const speed = 1.6 + Math.random() * 5.4;
+          this.particles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            r: 1.2 + Math.random() * 2.4,
+            alpha: 0.96,
+            decay: 0.014 + Math.random() * 0.014,
+            useAccent: Math.random() > 0.22,
+          });
+        }
+        this.active = true;
+      }
+
+      step() {
+        if (!this.active || !this.ctx) return;
+        const ctx = this.ctx;
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        for (let i = this.rings.length - 1; i >= 0; i--) {
+          const ring = this.rings[i];
+          ring.r += ring.speed;
+          ring.alpha *= 0.94;
+          ctx.beginPath();
+          ctx.arc(ring.x, ring.y, ring.r, 0, Math.PI * 2);
+          ctx.strokeStyle = this.chroma.rgba('bright', ring.alpha);
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          if (ring.r >= ring.maxR || ring.alpha < 0.015) {
+            this.rings.splice(i, 1);
+          }
+        }
+
+        for (let i = this.particles.length - 1; i >= 0; i--) {
+          const p = this.particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.964;
+          p.vy *= 0.964;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0.01) {
+            this.particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.useAccent
+            ? this.chroma.rgba('bright', p.alpha)
+            : `rgba(242, 245, 248, ${p.alpha.toFixed(3)})`;
+          ctx.fill();
+        }
+
+        if (this.particles.length === 0 && this.rings.length === 0) {
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          this.active = false;
+        }
+      }
+    }
+
+    /* =========================================================================
+       MODULE 6: QURANIC SANCTUARY OF CALM & RELAXATION CONTROLLER (6 ROW VERSES)
+       ========================================================================= */
+    class QuranTranquilityController {
+      constructor(piano, toast) {
+        this.piano = piano;
+        this.toast = toast;
+
+        this.verseCards = document.querySelectorAll('.verse-row-card');
+        this.titleEl = document.getElementById('verse-reflection-title');
+        this.tagEl = document.getElementById('verse-reflection-tag');
+        this.bodyEl = document.getElementById('verse-reflection-body');
+        this.copyAllBtn = document.getElementById('copy-all-verses-btn');
+
+        this.verses = [
+          {
+            arabic: 'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴿٢٨﴾',
+            translation: '“Unquestionably, by the remembrance of Allah hearts are assured.”',
+            ref: "Surah Ar-Ra'd · 13:28",
+            title: "Assurance in Remembrance — Surah Ar-Ra'd (13:28)",
+            tag: 'Verse I of VI',
+            reflection:
+              'Whenever the mind feels crowded or weighed down, remember that genuine calm is never far—it returns quietly the moment you rest your thoughts in the remembrance of Allah.',
+            midi: 62,
+          },
+          {
+            arabic: 'لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا ﴿٤٠﴾',
+            translation: '“Do not grieve; indeed Allah is with us.”',
+            ref: 'Surah At-Tawbah · 9:40',
+            title: 'Never Alone — Surah At-Tawbah (9:40)',
+            tag: 'Verse II of VI',
+            reflection:
+              'Sadness loses its weight when you remember you never walk through any hour alone—Allah’s companionship and stillness are always closer than any worry.',
+            midi: 64,
+          },
+          {
+            arabic: 'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ﴿٥﴾',
+            translation: '“For indeed, with hardship [will be] ease.”',
+            ref: 'Surah Ash-Sharh · 94:5',
+            title: 'Ease Alongside Hardship — Surah Ash-Sharh (94:5)',
+            tag: 'Verse III of VI',
+            reflection:
+              'Ease is not merely waiting at the end of a difficult day—Allah promises that relief travels right alongside every hardship.',
+            midi: 65,
+          },
+          {
+            arabic: 'إِنَّ مَعَ الْعُسْرِ يُسْرًا ﴿٦﴾',
+            translation: '“Indeed, with hardship [will be] ease.”',
+            ref: 'Surah Ash-Sharh · 94:6',
+            title: 'A Doubled Promise — Surah Ash-Sharh (94:6)',
+            tag: 'Verse IV of VI',
+            reflection:
+              'Repeated for certainty: one hardship can never overcome two reliefs promised by the Most Merciful.',
+            midi: 67,
+          },
+          {
+            arabic: 'هُوَ الَّذِي أَنزَلَ السَّكِينَةَ فِي قُلُوبِ الْمُؤْمِنِينَ ﴿٤﴾',
+            translation: '“It is He who sent down tranquility into the hearts of the believers.”',
+            ref: 'Surah Al-Fath · 48:4',
+            title: 'Descending Stillness — Surah Al-Fath (48:4)',
+            tag: 'Verse V of VI',
+            reflection:
+              'Like cool rain descending on a quiet night, Sakinah settles gently over anxious thoughts until everything inside becomes steady and clear.',
+            midi: 69,
+          },
+          {
+            arabic: 'وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ ﴿٥﴾',
+            translation: '“And your Lord is going to give you, and you will be satisfied.”',
+            ref: 'Surah Ad-Duha · 93:5',
+            title: 'Contentment Ahead — Surah Ad-Duha (93:5)',
+            tag: 'Verse VI of VI',
+            reflection:
+              'What is written for you by Allah is always gentler and wiser than what passes away—trust that brighter, calmer days are already unfolding for you.',
+            midi: 74,
+          },
+        ];
+
+        this.bindEvents();
+        this.selectVerse(0, false);
+      }
+
+      bindEvents() {
+        this.verseCards.forEach((card) => {
+          card.addEventListener('click', () => {
+            const idx = parseInt(card.dataset.verseIdx, 10);
+            this.selectVerse(idx, true);
+          });
+        });
+
+        if (this.copyAllBtn) {
+          this.copyAllBtn.addEventListener('click', () => {
+            const formatted = this.verses
+              .map((v) => `${v.arabic}\n${v.translation} — ${v.ref}`)
+              .join('\n\n');
+            copyTextFallback(formatted, this.toast, 'All 6 calming verses copied to clipboard');
+            this.piano.playSoftAccentNote(69, 0.18);
+          });
+        }
+      }
+
+      selectVerse(idx, withNote = true) {
+        const item = this.verses[idx];
+        if (!item) return;
+
+        this.verseCards.forEach((card) => {
+          const isSelected = parseInt(card.dataset.verseIdx, 10) === idx;
+          card.classList.toggle('is-active', isSelected);
+          card.setAttribute('aria-selected', String(isSelected));
+        });
+
+        if (this.titleEl) this.titleEl.textContent = item.title;
+        if (this.tagEl) this.tagEl.textContent = item.tag;
+        if (this.bodyEl) this.bodyEl.textContent = item.reflection;
+
+        if (withNote) {
+          this.piano.playSoftAccentNote(item.midi, 0.2);
+        }
+      }
+    }
+
+    /* =========================================================================
+       MODULE 7: SELF-DRAWING, STRICTLY LOCKED CONSTELLATION SKY ("M A R I A M")
+       ========================================================================= */
+    class LockedConstellationStudio {
+      constructor(canvasId, chroma, piano, toast) {
+        this.canvas = document.getElementById(canvasId);
+        if (!this.canvas) return;
+        this.ctx = this.canvas.getContext('2d');
+        this.chroma = chroma;
+        this.piano = piano;
+        this.toast = toast;
+
+        this.dpr = CANVAS_DPR;
+        this.width = 0;
+        this.height = 0;
+        this.time = 0;
+        this.isVisible = false;
+        this.hasEnteredView = false;
+        this.lastStep = 0;
+        this.lastBadgeText = '';
+
+        this.parallax = { tx: 0, ty: 0, cx: 0, cy: 0 };
+
+        this.progressBadge = document.getElementById('constellation-progress-badge');
+        this.replayBtn = document.getElementById('constellation-replay-btn');
+        this.exportBtn = document.getElementById('constellation-export-btn');
+
+        const bgCount = IS_MOBILE ? 45 : 85;
+        this.bgStars = Array.from({ length: bgCount }, () => ({
+          rx: Math.random(),
+          ry: Math.random(),
+          r: 0.45 + Math.random() * 1.15,
+          alpha: 0.14 + Math.random() * 0.34,
+          phase: Math.random() * Math.PI * 2,
+          depth: 0.3 + Math.random() * 0.7,
+        }));
+
+        // 30 Star Nodes Spelling M · A · R · I · A · M Across the Sky
+        this.stars = [
+          // M (0..4)
+          { rx: 0.08, ry: 0.78, size: 3.0 }, // 0
+          { rx: 0.08, ry: 0.44, size: 3.3 }, // 1
+          { rx: 0.135, ry: 0.62, size: 2.8 }, // 2
+          { rx: 0.19, ry: 0.44, size: 3.3 }, // 3
+          { rx: 0.19, ry: 0.78, size: 3.0 }, // 4
+          // A (5..10)
+          { rx: 0.24, ry: 0.78, size: 3.0 }, // 5
+          { rx: 0.265, ry: 0.61, size: 2.6 }, // 6
+          { rx: 0.29, ry: 0.44, size: 3.9 }, // 7
+          { rx: 0.315, ry: 0.61, size: 2.6 }, // 8
+          { rx: 0.34, ry: 0.78, size: 3.0 }, // 9
+          { rx: 0.29, ry: 0.61, size: 2.3 }, // 10
+          // R (11..16)
+          { rx: 0.39, ry: 0.78, size: 3.0 }, // 11
+          { rx: 0.39, ry: 0.44, size: 3.3 }, // 12
+          { rx: 0.465, ry: 0.44, size: 3.1 }, // 13
+          { rx: 0.475, ry: 0.59, size: 3.2 }, // 14
+          { rx: 0.39, ry: 0.61, size: 2.6 }, // 15
+          { rx: 0.48, ry: 0.78, size: 3.1 }, // 16
+          // I (17..18)
+          { rx: 0.54, ry: 0.44, size: 3.8 }, // 17
+          { rx: 0.54, ry: 0.78, size: 3.4 }, // 18
+          // A (19..24)
+          { rx: 0.60, ry: 0.78, size: 3.0 }, // 19
+          { rx: 0.625, ry: 0.61, size: 2.6 }, // 20
+          { rx: 0.65, ry: 0.44, size: 3.9 }, // 21
+          { rx: 0.675, ry: 0.61, size: 2.6 }, // 22
+          { rx: 0.70, ry: 0.78, size: 3.0 }, // 23
+          { rx: 0.65, ry: 0.61, size: 2.3 }, // 24
+          // M (25..29)
+          { rx: 0.76, ry: 0.78, size: 3.0 }, // 25
+          { rx: 0.76, ry: 0.44, size: 3.3 }, // 26
+          { rx: 0.825, ry: 0.62, size: 2.8 }, // 27
+          { rx: 0.89, ry: 0.44, size: 3.3 }, // 28
+          { rx: 0.89, ry: 0.78, size: 3.0 }, // 29
+        ];
+
+        this.edges = [
+          [0, 1], [1, 2], [2, 3], [3, 4],
+          [5, 6], [6, 7], [7, 8], [8, 9], [6, 10], [10, 8],
+          [11, 12], [12, 13], [13, 14], [14, 15], [15, 16],
+          [17, 18],
+          [19, 20], [20, 21], [21, 22], [22, 23], [20, 24], [24, 22],
+          [25, 26], [26, 27], [27, 28], [28, 29],
+        ];
+
+        this.cycleStart = performance.now();
+        this.starInterval = 135;
+        this.starsPhaseDur = this.stars.length * this.starInterval;
+        this.edgeInterval = 155;
+        this.edgesPhaseDur = this.edges.length * this.edgeInterval;
+        this.holdDur = 8000;
+        this.totalCycleDur = this.starsPhaseDur + this.edgesPhaseDur + this.holdDur;
+
+        this.resize();
+        this.bindEvents();
+        this.observeVisibility();
+      }
+
+      observeVisibility() {
+        const target = document.getElementById('constellation') || this.canvas;
+        if (!('IntersectionObserver' in window)) {
+          this.isVisible = true;
+          return;
+        }
+        const obs = new IntersectionObserver(
+          (entries) => {
+            const visible = entries[0].isIntersecting;
+            this.isVisible = visible;
+            if (visible && !this.hasEnteredView) {
+              this.hasEnteredView = true;
+              this.cycleStart = performance.now();
+            }
+          },
+          { rootMargin: '120px 0px' }
+        );
+        obs.observe(target);
+      }
+
+      resize() {
+        const rect = this.canvas.parentElement.getBoundingClientRect();
+        this.width = Math.max(280, rect.width);
+        this.height = Math.max(260, rect.height);
+        this.canvas.width = Math.floor(this.width * this.dpr);
+        this.canvas.height = Math.floor(this.height * this.dpr);
+        this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+      }
+
+      bindEvents() {
+        let resizeTimer = null;
+        window.addEventListener(
+          'resize',
+          () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => this.resize(), 150);
+          },
+          { passive: true }
+        );
+
+        if (!IS_MOBILE) {
+          this.canvas.addEventListener(
+            'mousemove',
+            (e) => {
+              const rect = this.canvas.getBoundingClientRect();
+              const nx = (e.clientX - rect.left) / rect.width - 0.5;
+              const ny = (e.clientY - rect.top) / rect.height - 0.5;
+              this.parallax.tx = nx * 12;
+              this.parallax.ty = ny * 8;
+            },
+            { passive: true }
+          );
+
+          this.canvas.addEventListener(
+            'mouseleave',
+            () => {
+              this.parallax.tx = 0;
+              this.parallax.ty = 0;
+            },
+            { passive: true }
+          );
+        }
+
+        if (this.replayBtn) {
+          this.replayBtn.addEventListener('click', () => {
+            this.cycleStart = performance.now();
+            this.piano.playSoftAccentNote(69, 0.18);
+            this.toast.show('Replaying the starlight constellation of Mariam');
+          });
+        }
+
+        if (this.exportBtn) {
+          this.exportBtn.addEventListener('click', () => this.exportPNG());
+        }
+      }
+
+      renderScene(ctx, w, h, elapsedMs, forceComplete = false) {
+        this.parallax.cx += (this.parallax.tx - this.parallax.cx) * 0.06;
+        this.parallax.cy += (this.parallax.ty - this.parallax.cy) * 0.06;
+
+        const sky = ctx.createRadialGradient(w * 0.5, h * 0.42, 16, w * 0.5, h * 0.5, Math.max(w, h) * 0.78);
+        sky.addColorStop(0, this.chroma.rgba('deep', 0.22));
+        sky.addColorStop(0.54, '#07060b');
+        sky.addColorStop(1, '#040406');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+
+        this.bgStars.forEach((s) => {
+          const tw = 0.62 + Math.sin(this.time * 1.5 + s.phase) * 0.38;
+          const x = s.rx * w + this.parallax.cx * s.depth;
+          const y = s.ry * h + this.parallax.cy * s.depth;
+          ctx.beginPath();
+          ctx.arc(x, y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(245, 239, 241, ${(s.alpha * tw).toFixed(3)})`;
+          ctx.fill();
+        });
+
+        const tCycle = forceComplete ? this.starsPhaseDur + this.edgesPhaseDur : elapsedMs % this.totalCycleDur;
+        const pxOff = this.parallax.cx * 0.45;
+        const pyOff = this.parallax.cy * 0.45;
+
+        const haloReveal = forceComplete
+          ? 1
+          : Math.min(1, Math.max(0, (tCycle - this.starsPhaseDur * 0.55) / 1400));
+
+        if (haloReveal > 0.01) {
+          const hx = w * 0.5 + pxOff * 0.6;
+          const hy = h * 0.21 + pyOff * 0.6;
+          const haloPulse = 0.82 + Math.sin(this.time * 1.6) * 0.18;
+
+          const textGlow = ctx.createRadialGradient(hx, hy, 4, hx, hy, Math.min(w, h) * 0.20);
+          textGlow.addColorStop(0, this.chroma.rgba('bright', 0.32 * haloReveal * haloPulse));
+          textGlow.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = textGlow;
+          ctx.beginPath();
+          ctx.arc(hx, hy, Math.min(w, h) * 0.20, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.save();
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = `700 ${Math.round(Math.min(w, h) * 0.115)}px "Amiri", serif`;
+          ctx.fillStyle = `rgba(245, 239, 241, ${(0.9 * haloReveal * haloPulse).toFixed(3)})`;
+          ctx.fillText('مَرْيَم', hx, hy);
+
+          ctx.beginPath();
+          ctx.moveTo(w * 0.40 + pxOff * 0.6, h * 0.30 + pyOff * 0.6);
+          ctx.quadraticCurveTo(hx, h * 0.32 + pyOff * 0.6, w * 0.60 + pxOff * 0.6, h * 0.30 + pyOff * 0.6);
+          ctx.strokeStyle = this.chroma.rgba('bright', 0.45 * haloReveal);
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        if (tCycle > this.starsPhaseDur || forceComplete) {
+          const edgeTime = forceComplete ? this.edgesPhaseDur : tCycle - this.starsPhaseDur;
+
+          ctx.save();
+          ctx.lineCap = 'round';
+          this.edges.forEach(([aIdx, bIdx], idx) => {
+            const segProgress = forceComplete
+              ? 1
+              : Math.min(1, Math.max(0, (edgeTime - idx * this.edgeInterval) / this.edgeInterval));
+
+            if (segProgress <= 0) return;
+
+            const s1 = this.stars[aIdx];
+            const s2 = this.stars[bIdx];
+            const x1 = s1.rx * w + pxOff;
+            const y1 = s1.ry * h + pyOff;
+            const x2 = s2.rx * w + pxOff;
+            const y2 = s2.ry * h + pyOff;
+
+            const cxEnd = x1 + (x2 - x1) * segProgress;
+            const cyEnd = y1 + (y2 - y1) * segProgress;
+
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(cxEnd, cyEnd);
+            ctx.strokeStyle = this.chroma.rgba('bright', 0.18);
+            ctx.lineWidth = 6.0;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(cxEnd, cyEnd);
+            ctx.strokeStyle = this.chroma.rgba('mid', 0.58);
+            ctx.lineWidth = 2.2;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(cxEnd, cyEnd);
+            ctx.strokeStyle = 'rgba(245, 239, 241, 0.88)';
+            ctx.lineWidth = 1.0;
+            ctx.stroke();
+
+            if (segProgress < 1) {
+              ctx.beginPath();
+              ctx.arc(cxEnd, cyEnd, 3.0, 0, Math.PI * 2);
+              ctx.fillStyle = '#ffffff';
+              ctx.fill();
+            }
+          });
+          ctx.restore();
+        }
+
+        this.stars.forEach((s, idx) => {
+          const revealProg = forceComplete
+            ? 1
+            : Math.min(1, Math.max(0, (tCycle - idx * this.starInterval) / 360));
+
+          if (revealProg <= 0) return;
+
+          const x = s.rx * w + pxOff;
+          const y = s.ry * h + pyOff;
+          const pulse = 0.88 + Math.sin(this.time * 2.3 + idx * 0.7) * 0.14;
+          const r = s.size * revealProg * pulse;
+
+          const halo = ctx.createRadialGradient(x, y, 0, x, y, r * 5.0);
+          halo.addColorStop(0, this.chroma.rgba('bright', 0.65 * revealProg));
+          halo.addColorStop(0.45, this.chroma.rgba('deep', 0.22 * revealProg));
+          halo.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.beginPath();
+          ctx.arc(x, y, r * 5.0, 0, Math.PI * 2);
+          ctx.fillStyle = halo;
+          ctx.fill();
+
+          ctx.strokeStyle = `rgba(245, 239, 241, ${(0.62 * revealProg).toFixed(3)})`;
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          ctx.moveTo(x - r * 2.9, y);
+          ctx.lineTo(x + r * 2.9, y);
+          ctx.moveTo(x, y - r * 2.9);
+          ctx.lineTo(x, y + r * 2.9);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(x, y, Math.max(1.25, r), 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+        });
+
+        if (!forceComplete && this.progressBadge) {
+          const nextBadge =
+            tCycle < this.starsPhaseDur
+              ? 'Placing Stars…'
+              : tCycle < this.starsPhaseDur + this.edgesPhaseDur
+              ? 'Tracing M · A · R · I · A · M…'
+              : 'M A R I A M · Illuminated';
+          if (nextBadge !== this.lastBadgeText) {
+            this.lastBadgeText = nextBadge;
+            this.progressBadge.textContent = nextBadge;
+          }
+        }
+      }
+
+      step(now) {
+        if (!this.ctx || !this.isVisible) return;
+        if (MOBILE_FRAME_MS && now - this.lastStep < MOBILE_FRAME_MS) return;
+        const dtScale = this.lastStep ? Math.min(2.2, (now - this.lastStep) / 16.67) : 1;
+        this.lastStep = now;
+
+        this.time += 0.016 * dtScale;
+        const elapsed = now - this.cycleStart;
+        this.renderScene(this.ctx, this.width, this.height, elapsed, false);
+      }
+
+      exportPNG() {
+        try {
+          const out = document.createElement('canvas');
+          const w = 1600;
+          const h = 1000;
+          out.width = w;
+          out.height = h;
+          const octx = out.getContext('2d');
+
+          this.renderScene(octx, w, h, 0, true);
+
+          octx.strokeStyle = this.chroma.rgba('bright', 0.45);
+          octx.lineWidth = 2;
+          octx.strokeRect(28, 28, w - 56, h - 56);
+
+          octx.fillStyle = 'rgba(245, 239, 241, 0.82)';
+          octx.font = '300 26px "Cormorant Garamond", Georgia, serif';
+          octx.textAlign = 'center';
+          octx.fillText('FOR MARIAM  ·  WRITTEN IN STARLIGHT', w / 2, h - 58);
+
+          const link = document.createElement('a');
+          link.download = 'for_mariam_constellation_sky.png';
+          link.href = out.toDataURL('image/png');
+          link.click();
+
+          this.piano.playSoftAccentNote(74, 0.18);
+          this.toast.show('Constellation sky saved as PNG');
+        } catch (err) {
+          this.toast.show('Unable to export sky image');
+        }
+      }
+    }
+
+    /* =========================================================================
+       MODULE 8: FINAL SEAL NOCTURNAL FIREFLY & STARLIGHT SANCTUARY CANVAS
+       ========================================================================= */
+    class NocturnalSanctuaryCanvas {
+      constructor(canvasId, chroma) {
+        this.canvas = document.getElementById(canvasId);
+        if (!this.canvas) return;
+        this.ctx = this.canvas.getContext('2d');
+        this.chroma = chroma;
+        this.dpr = CANVAS_DPR;
+        this.width = 0;
+        this.height = 0;
+        this.fireflies = [];
+        this.motes = [];
+        this.time = 0;
+        this.active = false;
+        this.isVisible = false;
+        this.lastStep = 0;
+
+        this.observeVisibility();
+
+        let resizeTimer = null;
+        window.addEventListener(
+          'resize',
+          () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+              if (this.active) this.resize();
+            }, 150);
+          },
+          { passive: true }
+        );
+      }
+
+      observeVisibility() {
+        const target = document.getElementById('final-seal-section') || this.canvas;
+        if (!('IntersectionObserver' in window)) {
+          this.isVisible = true;
+          return;
+        }
+        const obs = new IntersectionObserver(
+          (entries) => {
+            this.isVisible = entries[0].isIntersecting;
+          },
+          { rootMargin: '120px 0px' }
+        );
+        obs.observe(target);
+      }
+
+      start() {
+        if (!this.canvas) return;
+        this.active = true;
+        this.isVisible = true;
+        this.resize();
+        this.populate();
+      }
+
+      resize() {
+        const rect = this.canvas.parentElement.getBoundingClientRect();
+        this.width = Math.max(280, rect.width);
+        this.height = Math.max(400, rect.height);
+        this.canvas.width = Math.floor(this.width * this.dpr);
+        this.canvas.height = Math.floor(this.height * this.dpr);
+        this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+      }
+
+      populate() {
+        const fireflyCount = IS_MOBILE ? 18 : 34;
+        const moteCount = IS_MOBILE ? 28 : 56;
+
+        this.fireflies = Array.from({ length: fireflyCount }, () => ({
+          x: Math.random() * this.width,
+          y: Math.random() * this.height,
+          r: 1.4 + Math.random() * 2.8,
+          vy: -(0.16 + Math.random() * 0.42),
+          wobble: Math.random() * Math.PI * 2,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.25 + Math.random() * 0.55,
+        }));
+
+        this.motes = Array.from({ length: moteCount }, () => ({
+          x: Math.random() * this.width,
+          y: Math.random() * this.height,
+          r: 0.7 + Math.random() * 1.8,
+          vx: (Math.random() - 0.5) * 0.20,
+          vy: -(0.07 + Math.random() * 0.20),
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.2 + Math.random() * 0.55,
+        }));
+      }
+
+      step(now) {
+        if (!this.active || !this.isVisible || !this.ctx) return;
+        if (MOBILE_FRAME_MS && now - this.lastStep < MOBILE_FRAME_MS) return;
+        const dtScale = this.lastStep ? Math.min(2.2, (now - this.lastStep) / 16.67) : 1;
+        this.lastStep = now;
+
+        this.time += 0.014 * dtScale;
+        const ctx = this.ctx;
+        ctx.clearRect(0, 0, this.width, this.height);
+
+        for (let i = 0; i < 3; i++) {
+          const sx = this.width * (0.28 + i * 0.22) + Math.sin(this.time * 0.4 + i) * 26;
+          const grad = ctx.createLinearGradient(sx, 0, sx + 45, this.height * 0.85);
+          grad.addColorStop(0, this.chroma.rgba('bright', 0.09));
+          grad.addColorStop(0.5, this.chroma.rgba('mid', 0.03));
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(sx - 40, 0);
+          ctx.lineTo(sx + 40, 0);
+          ctx.lineTo(sx + 120, this.height * 0.88);
+          ctx.lineTo(sx - 90, this.height * 0.88);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        this.motes.forEach((m) => {
+          m.x += (m.vx + Math.sin(this.time + m.phase) * 0.12) * dtScale;
+          m.y += m.vy * dtScale;
+          if (m.y < -10) {
+            m.y = this.height + 10;
+            m.x = Math.random() * this.width;
+          }
+          const tw = 0.65 + Math.sin(this.time * 2.2 + m.phase) * 0.35;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = this.chroma.rgba('bright', m.alpha * tw);
+          ctx.fill();
+        });
+
+        this.fireflies.forEach((f) => {
+          f.y += f.vy * dtScale;
+          f.x += Math.sin(this.time * 1.3 + f.wobble) * 0.34 * dtScale;
+          if (f.y < -12) {
+            f.y = this.height + 12;
+            f.x = Math.random() * this.width;
+          }
+          const glow = 0.55 + Math.sin(this.time * 2.6 + f.phase) * 0.45;
+
+          const halo = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 3.8);
+          halo.addColorStop(0, `rgba(245, 239, 241, ${(f.alpha * glow).toFixed(3)})`);
+          halo.addColorStop(0.5, this.chroma.rgba('bright', f.alpha * glow * 0.45));
+          halo.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r * 3.8, 0, Math.PI * 2);
+          ctx.fillStyle = halo;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r * 0.65, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${(f.alpha * glow).toFixed(3)})`;
+          ctx.fill();
+        });
+      }
+    }
+
+    /* =========================================================================
+       MODULE 10: NAVIGATION, REVEALS & CLIPBOARD HELPER
+       ========================================================================= */
+    function copyTextFallback(text, toast, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        toast.show(successMsg);
+      } catch (err) {
+        toast.show('Unable to copy automatically on this browser');
+      }
+    }
+
+    class NavigationController {
+      constructor() {
+        this.progressEl = document.getElementById('scroll-progress');
+        this.chapterBtns = document.querySelectorAll('.chapter-dot-btn');
+        this.sections = ['hero', 'verse', 'constellation', 'final-seal-section']
+          .map((id) => document.getElementById(id))
+          .filter(Boolean);
+
+        this.initScrollProgress();
+        this.initReveals();
+        this.initChapterSpy();
+        this.bindNavClicks();
+      }
+
+      initScrollProgress() {
+        let ticking = false;
+        const update = () => {
+          ticking = false;
+          const st = window.scrollY || document.documentElement.scrollTop;
+          const dh = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = dh > 0 ? Math.min(100, (st / dh) * 100) : 0;
+          if (this.progressEl) {
+            this.progressEl.style.width = `${pct.toFixed(2)}%`;
+          }
+        };
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(update);
+            }
+          },
+          { passive: true }
+        );
+        update();
+      }
+
+      initReveals() {
+        const els = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) {
+          els.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+        const obs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        els.forEach((el) => obs.observe(el));
+      }
+
+      initChapterSpy() {
+        if (!('IntersectionObserver' in window)) return;
+        const obs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const id = entry.target.id;
+                this.chapterBtns.forEach((btn) => {
+                  btn.classList.toggle('active', btn.dataset.target === id);
+                });
+              }
+            });
+          },
+          { threshold: 0.35 }
+        );
+        this.sections.forEach((sec) => obs.observe(sec));
+      }
+
+      bindNavClicks() {
+        this.chapterBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const el = document.getElementById(btn.dataset.target);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+      }
+    }
+
+    /* =========================================================================
+       APPLICATION BOOTSTRAP ON WINDOW LOAD (SINGLE UNIFIED RAF LOOP)
+       ========================================================================= */
+    window.addEventListener('load', () => {
+      const scheduler = new MasterScheduler();
+      const chroma = new ChromaticEngine();
+      const toast = new ToastManager('toast-container');
+      const piano = new GrandPianoEngine();
+      const burst = new ParticleBurstEngine('burst-canvas', chroma);
+
+      // Audio Bar Controls
+      const audioBar = document.getElementById('audio-bar');
+      const audioToggleBtn = document.getElementById('audio-toggle-btn');
+      const audioStatusLabel = document.getElementById('audio-status-label');
+      const volumeSlider = document.getElementById('piano-volume-slider');
+
+      const syncAudioUI = (playing) => {
+        if (audioBar) audioBar.classList.toggle('is-playing', playing);
+        if (audioToggleBtn) audioToggleBtn.setAttribute('aria-pressed', String(playing));
+        if (audioStatusLabel) audioStatusLabel.textContent = playing ? 'Piano On' : 'Piano Off';
+      };
+
+      if (audioToggleBtn) {
+        audioToggleBtn.addEventListener('click', () => {
+          const playing = piano.toggle();
+          syncAudioUI(playing);
+          toast.show(playing ? 'Gentle piano nocturne playing' : 'Piano nocturne paused');
+        });
+      }
+
+      if (volumeSlider) {
+        volumeSlider.addEventListener('input', (e) => {
+          piano.setVolume(parseFloat(e.target.value));
+        });
+      }
+
+      // Opening Seal Curtain Logic
+      const sealCurtain = document.getElementById('seal-curtain');
+      const openSealBtn = document.getElementById('open-seal-btn');
+      const curtainPianoOpt = document.getElementById('curtain-piano-opt');
+      const resealAllBtn = document.getElementById('reseal-all-btn');
+      const returnTopBtn = document.getElementById('return-top-btn');
+
+      if (openSealBtn && sealCurtain) {
+        openSealBtn.addEventListener('click', () => {
+          const rect = openSealBtn.getBoundingClientRect();
+          burst.trigger(rect.left + rect.width / 2, rect.top + rect.height / 2, 76);
+
+          if (curtainPianoOpt && curtainPianoOpt.checked) {
+            const started = piano.start();
+            syncAudioUI(started);
+          }
+
+          sealCurtain.classList.add('is-dissolved');
+          document.body.classList.remove('is-locked');
+        });
+      }
+
+      if (resealAllBtn && sealCurtain) {
+        resealAllBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          setTimeout(() => {
+            sealCurtain.classList.remove('is-dissolved');
+            document.body.classList.add('is-locked');
+          }, 450);
+        });
+      }
+
+      if (returnTopBtn) {
+        returnTopBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // Final Seal & Nocturnal Cat Sanctuary Reveal Logic
+      const finalSealClosed = document.getElementById('final-seal-closed');
+      const breakFinalSealBtn = document.getElementById('break-final-seal-btn');
+      const finalSanctuary = document.getElementById('final-sanctuary');
+      const nocturnalCatSvg = document.getElementById('nocturnal-cat-svg');
+      const copyPrayerBtn = document.getElementById('copy-prayer-btn');
+      const nocturnalSanctuary = new NocturnalSanctuaryCanvas('cat-sanctuary-canvas', chroma);
+
+      if (breakFinalSealBtn && finalSealClosed && finalSanctuary) {
+        breakFinalSealBtn.addEventListener('click', () => {
+          const rect = breakFinalSealBtn.getBoundingClientRect();
+          burst.trigger(rect.left + rect.width / 2, rect.top + rect.height / 2, 88);
+
+          if (piano.isPlaying) {
+            piano.playSoftAccentNote(62, 0.2);
+            setTimeout(() => piano.playSoftAccentNote(69, 0.22), 180);
+            setTimeout(() => piano.playSoftAccentNote(74, 0.24), 360);
+          }
+
+          finalSealClosed.classList.add('is-hidden');
+          finalSanctuary.classList.add('is-revealed');
+
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              finalSanctuary.classList.add('is-visible');
+              nocturnalSanctuary.start();
+            });
+          });
+        });
+      }
+
+      if (nocturnalCatSvg) {
+        nocturnalCatSvg.addEventListener('click', (e) => {
+          burst.trigger(e.clientX, e.clientY, 26);
+          piano.playCatPurrAndChime();
+          toast.show('The nocturnal cat purrs softly — peace be upon your mind, Mariam');
+        });
+      }
+
+      if (copyPrayerBtn) {
+        copyPrayerBtn.addEventListener('click', () => {
+          const prayer =
+            'لَا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ ﴿٨٧﴾\n' +
+            '“There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers.” — Surah Al-Anbiya (21:87)\n\n' +
+            'وَلْيَعْفُوا وَلْيَصْفَحُوا ۗ أَلَا تُحِبُّونَ أَن يَغْفِرَ اللَّهُ لَكُمْ ﴿٢٢﴾\n' +
+            '“And let them pardon and overlook. Would you not like that Allah should forgive you?” — Surah An-Nur (24:22)';
+          copyTextFallback(prayer, toast, 'Quranic verses copied to clipboard');
+          piano.playSoftAccentNote(69, 0.18);
+        });
+      }
+
+      // Initialize Interactive Modules & Register onto Unified Master Scheduler
+      const atmosphere = new AtmosphereCanvas('atmosphere-canvas', chroma);
+      const constellation = new LockedConstellationStudio('constellation-canvas', chroma, piano, toast);
+
+      new QuranTranquilityController(piano, toast);
+      new NavigationController();
+
+      scheduler.add(chroma);
+      scheduler.add(atmosphere);
+      scheduler.add(burst);
+      scheduler.add(constellation);
+      scheduler.add(nocturnalSanctuary);
+      scheduler.start();
+    });
+  </script>
+</body>
+</html>
